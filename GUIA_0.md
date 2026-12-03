@@ -28,9 +28,9 @@ Cada paso tiene tres partes. **Hágalo** dice qué hacer. **Qué deben ver** dic
 
 ## Paso 2. Crear el repositorio del equipo
 
-**Hágalo.** Esto lo hace **una sola persona**. Con su cuenta abierta, entre a <https://github.com/cmorregof/proyecto_final_introcc> y oprima el botón **Fork**, arriba a la derecha. En la página que aparece, deje el nombre como está y oprima **Create fork**.
+**Hágalo.** Esto lo hace **una sola persona**. Con su cuenta abierta, entre a <https://github.com/cmorregof/proyecto_final_introcc> y oprima el botón **Fork**, arriba a la derecha. En la página que aparece, cambie el nombre del repositorio por `proyecto_final_introcc_MUNDO`, donde `MUNDO` es la carpeta de su mundo en minúsculas y sin tildes (por ejemplo `proyecto_final_introcc_bodega`), y oprima **Create fork**.
 
-**Qué deben ver.** GitHub los lleva a una página con la dirección `https://github.com/SU-USUARIO/proyecto_final_introcc`. Debajo del nombre dice *forked from cmorregof/proyecto_final_introcc*. Esa dirección es la del repositorio del equipo.
+**Qué deben ver.** GitHub los lleva a una página con la dirección `https://github.com/SU-USUARIO/proyecto_final_introcc_MUNDO`. Debajo del nombre dice *forked from cmorregof/proyecto_final_introcc*. Esa dirección es la del repositorio del equipo.
 
 **Por qué se hace así.** Un *fork* es una copia del repositorio del curso que le pertenece a ustedes. En el repositorio del curso no tienen permiso de escribir, y así nadie puede dañar por accidente el material de los demás. En la copia sí, y por eso su trabajo vive allá. La copia recuerda de dónde salió, y eso permite traer después lo que publique el profesor.
 
@@ -75,15 +75,16 @@ debe responder el nombre que escribieron.
 
 ## Paso 5. Clonar el repositorio del equipo
 
-**Hágalo.** En la terminal, vayan a la carpeta donde quieren guardar el proyecto y clonen. Cambien `USUARIO-DEL-EQUIPO` por el usuario de quien hizo el fork.
+**Hágalo.** En la terminal, vayan a la carpeta donde quieren guardar el proyecto y clonen. Cambien `USUARIO-DEL-EQUIPO` por el usuario de quien hizo el fork y `MUNDO` por su mundo. Lo más seguro es copiar la dirección de la barra del navegador, en la página del repositorio del equipo, y agregarle `.git`.
 
 ```bash
-git clone https://github.com/USUARIO-DEL-EQUIPO/proyecto_final_introcc.git
-cd proyecto_final_introcc
+git clone https://github.com/USUARIO-DEL-EQUIPO/proyecto_final_introcc_MUNDO.git
+ls
+cd proyecto_final_introcc_MUNDO
 ls
 ```
 
-**Qué deben ver.** El `clone` termina sin la palabra `fatal`. El `ls` muestra, entre otras cosas, `MANUAL_PILOTO.md`, `mundos`, `Recursos`, `ejemplo_cueva` y `semana1`.
+**Qué deben ver.** El `clone` termina sin la palabra `fatal`. El primer `ls` muestra una carpeta nueva que se llama **igual que el repositorio del equipo**; a esa carpeta es a la que entran con `cd`. Si escriben `cd proyecto` y oprimen la tecla Tab, la terminal completa el nombre. El segundo `ls`, ya adentro, muestra, entre otras cosas, `MANUAL_PILOTO.md`, `mundos`, `Recursos`, `ejemplo_cueva` y `semana1`.
 
 **Por qué se hace así.** *Clonar* trae a su computador una copia completa del repositorio del equipo, con toda su historia. Desde ese momento trabajan en su computador y solo hablan con GitHub en dos momentos: cuando traen lo de los demás y cuando suben lo suyo.
 
@@ -91,7 +92,7 @@ ls
 
 ## Paso 6. Conectarlo con el repositorio del curso
 
-**Hágalo.** Dentro de la carpeta `proyecto_final_introcc`:
+**Hágalo.** Dentro de la carpeta de su repositorio:
 
 ```bash
 git remote add curso https://github.com/cmorregof/proyecto_final_introcc.git
@@ -105,8 +106,8 @@ git remote -v
 ```
 curso   https://github.com/cmorregof/proyecto_final_introcc.git (fetch)
 curso   https://github.com/cmorregof/proyecto_final_introcc.git (push)
-origin  https://github.com/USUARIO-DEL-EQUIPO/proyecto_final_introcc.git (fetch)
-origin  https://github.com/USUARIO-DEL-EQUIPO/proyecto_final_introcc.git (push)
+origin  https://github.com/USUARIO-DEL-EQUIPO/proyecto_final_introcc_MUNDO.git (fetch)
+origin  https://github.com/USUARIO-DEL-EQUIPO/proyecto_final_introcc_MUNDO.git (push)
 ```
 
 **Por qué se hace así.** Su copia queda con dos orígenes, y cada uno sirve para una sola cosa. `origin` es el repositorio del equipo: de ahí traen lo de sus compañeros y ahí suben. `curso` es el del profesor: de ahí solo traen. La línea `pull.rebase false` le dice a git que junte las dos historias sin reescribir la de ustedes.
@@ -146,7 +147,9 @@ git push
 
 **`error: remote curso already exists.`** Ya lo habían agregado. No hay nada que arreglar.
 
-**`fatal: not a git repository (or any of the parent directories): .git`** Están fuera de la carpeta del repositorio. Entren con `cd proyecto_final_introcc`.
+**`fatal: not a git repository (or any of the parent directories): .git`** Están fuera de la carpeta del repositorio. Escriban `ls` para ver cómo se llama (es el mismo nombre del repositorio del equipo, por ejemplo `proyecto_final_introcc_bodega`) y entren con `cd` y ese nombre.
+
+**`cd: no such file or directory: proyecto_final_introcc`** La carpeta no se llama así. Se llama como el repositorio del equipo. Escriban `ls` y usen el nombre que aparece.
 
 **`Author identity unknown` y `*** Please tell me who you are.`** Falta el paso 4.
 
@@ -159,6 +162,6 @@ git push
 ## Dos cosas que conviene saber
 
 - El repositorio del equipo es **público**, igual que el del curso. Cualquiera puede verlo. No suban claves, tokens ni datos personales.
-- Si su equipo ya había hecho el fork antes de leer esta guía, no lo repitan. Revisen que todos sean colaboradores (paso 3) y que cada copia tenga el remoto `curso` (paso 6).
+- Si su equipo ya había hecho el fork antes de leer esta guía, no lo repitan. Si lo dejaron con el nombre `proyecto_final_introcc`, también sirve: su carpeta se llama así. Revisen que todos sean colaboradores (paso 3) y que cada copia tenga el remoto `curso` (paso 6).
 
 Cuando terminen, sigan con la guía de la semana 1 de su mundo, en `semana1/guias/`.

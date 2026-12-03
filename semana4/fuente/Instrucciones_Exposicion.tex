@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}
+  {\usepackage[spanish,es-noshorthands,es-tabla]{babel}}
+  {\usepackage[provide=*]{babel}\babelprovide[import=es, main]{spanish}}
+\usepackage{mathpazo}
+\linespread{1.06}
+\usepackage[margin=2.3cm,top=2.4cm,bottom=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{psKey}{RGB}{0,80,160}
+\definecolor{psStr}{RGB}{160,60,0}
+\definecolor{resalte}{RGB}{180,0,60}
+\definecolor{confiable}{RGB}{0,120,60}
+\definecolor{noconfiable}{RGB}{200,110,0}
+\definecolor{humano}{RGB}{0,80,160}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{secnumdepth}{1}
+\titleformat{\section}{\Large\sffamily\bfseries\color{humano}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\large\sffamily\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{gray}{Instrucciones de la exposición}}
+\fancyhead[R]{\small\sffamily\textcolor{gray}{\leftmark}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+\tcbset{enhanced, breakable, boxrule=0.6pt, arc=2pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fonttitle=\sffamily\bfseries\small, before skip=8pt, after skip=8pt}
+\newtcolorbox{idea}{unbreakable, colback=confiable!6, colframe=confiable!75!black, title={La idea en una frase}}
+\newtcolorbox{haga}{colback=humano!5, colframe=humano!75!black, title={Hágalo}}
+\newtcolorbox{ojo}{unbreakable, colback=resalte!5, colframe=resalte!80!black, title={Ojo}}
+\newtcolorbox{falla}[1]{unbreakable, colback=noconfiable!7, colframe=noconfiable!85!black, title={Si sale: #1}}
+
+\newtcolorbox{ver}{colback=black!3, colframe=black!55, title={Qué deben ver}}
+\newtcolorbox{porque}{unbreakable, colback=confiable!6, colframe=confiable!75!black, title={Por qué se hace así}}
+\newcommand{\cd}[1]{\texttt{\small #1}}
+\lstset{basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, breaklines=true,
+  keywordstyle=\color{psKey}\bfseries, commentstyle=\color{gray}\itshape,
+  stringstyle=\color{psStr},
+  backgroundcolor=\color{black!4}, frame=leftline, rulecolor=\color{psKey!40},
+  framesep=6pt, xleftmargin=8pt, aboveskip=0.5em, belowskip=0.5em,
+  literate={¡}{{\textexclamdown{}}}1 {·}{{\textperiodcentered{}}}1 {¿}{{\textquestiondown{}}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ñ}{{\~N}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ñ}{{\~n}}1 {ó}{{\'o}}1 {ú}{{\'u}}1}
+
+\usepackage{graphicx}
+\lstdefinestyle{sale}{basicstyle=\ttfamily\scriptsize, backgroundcolor=\color{white}, frame=none, xleftmargin=0pt, language={}, breaklines=true}
+\lstdefinestyle{orden}{language={}, basicstyle=\ttfamily\small, breaklines=true}
+\newtcolorbox{nota}[1]{unbreakable, colback=noconfiable!7, colframe=noconfiable!85!black, title={#1}}
+
+\begin{document}
+\sloppy
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{humano} Instrucciones de la exposición}\\[0.4em]
+  {\large El estreno: 20 minutos por equipo}\\[0.6em]
+  {\sffamily\small\color{gray} Proyecto final de Introducción a las Ciencias de la Computación\\
+  Prof.\ Carlos Manuel Orrego Franco · UNAL Manizales}
+\end{center}
+
+\begin{idea}
+  Cada equipo tiene 20 minutos. En ellos presenta su mundo, proyecta su
+  película, explica sus reglas y responde una ronda de preguntas sobre
+  eventos elegidos al azar. Todos los integrantes hablan. A los 20 minutos
+  se pasa al siguiente equipo, se haya terminado o no.
+\end{idea}
+
+\section*{Lo que traen}
+
+\begin{itemize}
+  \item Un computador con la película \textbf{descargada}
+    (\cd{equipo/MUNDO\_sala\_nivelN.html}) y probada con sonido. No
+    dependan de internet.
+  \item El cargador, y el adaptador de video si su computador no tiene
+    salida HDMI.
+  \item El repositorio del equipo al día en GitHub. Lo que se revisa es lo
+    que esté en \cd{main} a la hora del corte, no lo que esté en el
+    computador.
+  \item Un plan B para la película: el mismo archivo en otro computador del
+    equipo o en una memoria USB.
+\end{itemize}
+
+No hacen falta diapositivas. Si las usan, que sean tres como máximo, y
+el tiempo que ocupen sale de la sección donde las muestren.
+
+\section*{El reloj}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Minuto & Parte & Qué pasa \\
+  \midrule
+  0 a 2 & Montaje & Conectan el computador y abren la película en pantalla completa, pausada en la portada. El volumen ya está probado. \\
+  \addlinespace
+  2 a 5 & El mundo & Un integrante presenta la pregunta del mundo y explica qué es un estado y qué es una decisión, con la película pausada en un evento del nivel. \\
+  \addlinespace
+  5 a 11 & La película & Se proyecta con el narrador. Si dura más de seis minutos, suban la velocidad o salten de capítulo con los botones \textbf{Capítulo}. Nadie habla encima del narrador. \\
+  \addlinespace
+  11 a 14 & Las reglas y la tabla & Otro integrante dice cada regla como implicación, explica por qué es verdadera y lee la tabla del nivel 3: qué cambió de la generación 2 a la 3. \\
+  \addlinespace
+  14 a 19 & La pausa al azar & El profesor elige un capítulo y oprime \textbf{Al azar} una vez por integrante, en un orden que sortea en el momento. Cada uno explica ese evento (ver abajo). Si sobra tiempo, puede señalar una línea del código para que alguien la explique. \\
+  \addlinespace
+  19 a 20 & Cierre & Desconectan. El siguiente equipo ya está listo. \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{La pausa al azar}
+
+Es la parte individual de la exposición. El profesor elige un capítulo y oprime \textbf{Al azar}: la película salta
+a un evento cualquiera de ese capítulo y se pausa. El integrante sorteado responde tres cosas.
+
+\begin{enumerate}
+  \item \textbf{Qué hizo el agente.} Avanzar, tropezar, retroceder, podar o
+    hallar la solución, y con qué decisión.
+  \item \textbf{Por qué.} Qué regla del mundo rompió, qué regla de la
+    generación 3 lo podó, o qué línea del agente produjo ese evento.
+  \item \textbf{Qué viene después.} El evento siguiente, antes de oprimir
+    \textbf{Paso} para comprobarlo.
+\end{enumerate}
+
+Se responde mirando la pantalla, sin notas y sin computador propio. Cada
+integrante tiene más o menos un minuto.
+
+\section*{Las reglas de la exposición}
+
+\begin{itemize}
+  \item \textbf{Todos hablan.} Quien presenta el mundo no presenta las
+    reglas. En la pausa al azar responde cada uno, en el orden sorteado.
+  \item \textbf{No se lee.} Pueden tener a mano una tarjeta con las reglas
+    escritas, pero la explicación es hablada.
+  \item \textbf{Sin IA durante la exposición}, ni computadores distintos
+    del que proyecta.
+  \item \textbf{El tiempo es estricto.} El profesor avisa cuando falten
+    dos minutos. A los 20 se corta.
+  \item \textbf{Si la película falla}, pasen al plan B sin buscar el error
+    en el momento. Si no hay plan B, la exposición sigue con la tabla y con
+    \cd{python3 semana2/trazar.py MUNDO 2 g3} en la terminal, y la pausa
+    al azar se hace sobre esa traza.
+\end{itemize}
+
+\section*{Qué se mira}
+
+Los pesos de la nota están en el enunciado del proyecto. Lo que se observa
+en la exposición es esto.
+
+\begin{itemize}
+  \item \textbf{La película se entiende sola}, y el narrador explica
+    porqués en vez de describir lo que ya se ve.
+  \item \textbf{Las reglas son verdaderas y están bien argumentadas}, y
+    quien las explica sabe por qué no descartan ninguna solución.
+  \item \textbf{La tabla se lee}: qué significa que las tres generaciones
+    hallen lo mismo y cuánto cambian los pasos y los tropiezos.
+  \item \textbf{Cada integrante explica su evento al azar}: qué hizo el
+    agente, por qué y qué viene después.
+\end{itemize}
+
+\section*{Preguntas que pueden salir}
+
+Además de la pausa al azar, el profesor puede hacer preguntas como estas,
+a cualquier integrante.
+
+\begin{itemize}
+  \item ¿Por qué este evento es un \emph{retrocede} y no un \emph{tropieza}?
+  \item ¿Qué línea de \cd{g2\_con\_hilo.py} produjo este evento?
+  \item ¿Qué pasaría en la tabla si quitaran la regla 2?
+  \item ¿Por qué la generación 1 tarda tanto más que la 2 en este nivel?
+  \item ¿Cuántos nodos tiene su árbol del nivel 1, y por qué coincide con
+    los pasos de la generación 2?
+  \item Si una regla fuera falsa, ¿en qué columna de la tabla se notaría
+    primero?
+\end{itemize}
+
+\section*{Cómo ensayar}
+
+\begin{enumerate}
+  \item Hagan un ensayo completo con cronómetro, en el computador que van
+    a llevar y con la película descargada.
+  \item Ensayen la pausa al azar de verdad: una persona oprime el botón sin
+    avisar y otra explica. Repítanlo hasta que cada uno haya explicado al
+    menos un evento de cada capítulo, incluida una poda.
+  \item Comprueben que la película del computador es la última: la que
+    está en GitHub, con el guion y las voces de la versión final.
+    \cd{python3 semana4/revisar\_entrega.py MUNDO} lo dice.
+\end{enumerate}
+
+\end{document}

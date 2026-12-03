@@ -1,0 +1,869 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}
+  {\usepackage[spanish,es-noshorthands,es-tabla]{babel}}
+  {\usepackage[provide=*]{babel}\babelprovide[import=es, main]{spanish}}
+\usepackage{mathpazo}
+\linespread{1.06}
+\usepackage[margin=2.3cm,top=2.4cm,bottom=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{psKey}{RGB}{0,80,160}
+\definecolor{psStr}{RGB}{160,60,0}
+\definecolor{resalte}{RGB}{180,0,60}
+\definecolor{confiable}{RGB}{0,120,60}
+\definecolor{noconfiable}{RGB}{200,110,0}
+\definecolor{humano}{RGB}{0,80,160}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{secnumdepth}{1}
+\titleformat{\section}{\Large\sffamily\bfseries\color{humano}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\large\sffamily\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{gray}{Guía de la semana 3 · El detective}}
+\fancyhead[R]{\small\sffamily\textcolor{gray}{\leftmark}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+\tcbset{enhanced, breakable, boxrule=0.6pt, arc=2pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fonttitle=\sffamily\bfseries\small, before skip=8pt, after skip=8pt}
+\newtcolorbox{idea}{unbreakable, colback=confiable!6, colframe=confiable!75!black, title={La idea en una frase}}
+\newtcolorbox{haga}{colback=humano!5, colframe=humano!75!black, title={Hágalo}}
+\newtcolorbox{ojo}{unbreakable, colback=resalte!5, colframe=resalte!80!black, title={Ojo}}
+\newtcolorbox{falla}[1]{unbreakable, colback=noconfiable!7, colframe=noconfiable!85!black, title={Si sale: #1}}
+
+\newtcolorbox{ver}{colback=black!3, colframe=black!55, title={Qué deben ver}}
+\newtcolorbox{porque}{unbreakable, colback=confiable!6, colframe=confiable!75!black, title={Por qué se hace así}}
+\newcommand{\cd}[1]{\texttt{\small #1}}
+\lstset{basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, breaklines=true,
+  keywordstyle=\color{psKey}\bfseries, commentstyle=\color{gray}\itshape,
+  stringstyle=\color{psStr},
+  backgroundcolor=\color{black!4}, frame=leftline, rulecolor=\color{psKey!40},
+  framesep=6pt, xleftmargin=8pt, aboveskip=0.5em, belowskip=0.5em,
+  literate={¡}{{\textexclamdown{}}}1 {·}{{\textperiodcentered{}}}1 {¿}{{\textquestiondown{}}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ñ}{{\~N}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ñ}{{\~n}}1 {ó}{{\'o}}1 {ú}{{\'u}}1}
+
+\usepackage{graphicx}
+\lstdefinestyle{sale}{basicstyle=\ttfamily\scriptsize, backgroundcolor=\color{white}, frame=none, xleftmargin=0pt, language={}, breaklines=true}
+\lstdefinestyle{orden}{language={}, basicstyle=\ttfamily\small, breaklines=true}
+\newtcolorbox{nota}[1]{unbreakable, colback=noconfiable!7, colframe=noconfiable!85!black, title={#1}}
+
+\begin{document}
+\sloppy
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{humano} Guía de la semana 3}\\[0.4em]
+  {\large El detective: reglas que evitan tropiezos}\\[0.6em]
+  {\sffamily\small\color{gray} Proyecto final de Introducción a las Ciencias de la Computación\\
+  Prof.\ Carlos Manuel Orrego Franco · UNAL Manizales}
+\end{center}
+
+\begin{idea}
+  Hoy la generación 3 deja de ser una copia de la 2. Le escriben dos
+  reglas de su mundo, cada una como una implicación, y antes de usarlas
+  comprueban que son verdaderas. Al final de la sesión su generación 3
+  tropieza menos que la 2, halla las mismas soluciones, y la película
+  muestra cada poda con la frase de la regla que la produjo.
+\end{idea}
+
+\textbf{Antes de empezar.} Esta guía supone que terminaron la semana 2: la
+tabla de su mundo está en \cd{equipo/tabla.txt} y la generación 3 está en
+\cd{equipo/g3\_MUNDO.py}, todavía igual a la 2. Si no es así, terminen
+primero los pasos 7 a 13 de \cd{semana2/Guia\_Semana2.pdf}.
+
+\textbf{Una guía para todos los mundos.} Las cajas grises muestran lo que
+sale en \textbf{la cueva}, el mundo del ejemplo, para que todos vean el
+mismo caso. Sus reglas son otras, porque su mundo es otro. Lo que sí es
+igual es el método: pensar la regla, probarla a mano, escribirla,
+comprobar que es verdadera y medir cuánto ahorra. El apéndice tiene, para
+cada mundo, las consultas que sirven y una pregunta para empezar.
+
+\textbf{Cómo usar esta guía.} Son trece pasos. Como siempre, la caja azul
+dice qué hacer, la gris qué sale y la verde por qué. Los comandos se
+escriben desde la carpeta principal de su repositorio. Los errores de
+Python más comunes están al final; los de git, en
+\cd{PRIMEROS\_AUXILIOS\_GIT.md}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  Paso & Qué hacen & Archivo \\
+  \midrule
+  0 & Ponerse al día & \\
+  1 & Ver qué se le puede preguntar al mundo & \cd{semana3/consultas.py} \\
+  2 & Escribir la regla en palabras & papel \\
+  3 & Probarla a mano en la consola & \cd{semana1/consola.py} \\
+  4 & Abrir el lugar de las reglas & \cd{semana3/agregar\_reglas.py} \\
+  5 & Escribir la regla 1 en el código & \cd{equipo/g3\_MUNDO.py} \\
+  6 & Comprobar que es verdadera & \cd{semana3/probar\_regla.py} \\
+  7 & Guardar la regla & \cd{git commit} \\
+  8 & Una regla falsa, a propósito & \cd{semana3/probar\_regla.py} \\
+  9 & La tabla con la regla & \cd{semana2/tabla.py} \\
+  10 & La regla 2 & \cd{equipo/g3\_MUNDO.py} \\
+  11 & Ponerle nombre y ver la película & \cd{equipo/correr.py} \\
+  12 & Las reglas en el informe & \cd{equipo/INFORME.md} \\
+  13 & Subir el trabajo & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ====================================================================
+\section*{Paso 0. Ponerse al día}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+git pull
+git pull --no-edit curso main
+ls semana3
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Guia_Semana3.pdf  agregar_reglas.py  comun.py  consultas.py  fuente  probar_regla.py
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Los dos \cd{pull} van antes de tocar nada, como siempre: el primero
+  trae lo de sus compañeros y el segundo lo del curso. Hoy van a cambiar
+  un solo archivo de código, \cd{equipo/g3\_MUNDO.py}. Si dos personas lo
+  cambian a la vez en computadores distintos, el segundo \cd{push} va a
+  chocar. Decidan ahora quién escribe y quién revisa.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 1. Ver qué se le puede preguntar al mundo}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 semana3/consultas.py MUNDO
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Consultas propias de cueva (ademas del contrato):
+
+  abierta(caso, casilla)
+      ¿Se puede pisar la casilla? (Un pozo tambien se puede pisar: ese es el problema.)
+  vecinas(caso, casilla)
+      Las casillas abiertas que tocan a esta: norte, este, sur, oeste.
+  brisa(caso, casilla)
+      Lo que Pixie percibe parado en la casilla: ¿hay brisa? (Hay brisa si alguna vecina es un pozo.)
+  distancia(a, b)
+      Cuantos pasos hay, como minimo, entre dos casillas (sin contar rocas).
+  aceite(caso, estado)
+      Cuantos pasos le quedan al farol.
+
+Para verlas por dentro: python3 semana2/leer.py mundos/cueva/mundo.py
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Las generaciones 1 y 2 solo usan las funciones del contrato, y por eso
+  no saben nada del mundo. La generación 3 puede usar además estas
+  consultas, que son propias de cada mundo y dicen cosas que el contrato
+  no dice: cuánto aceite queda, dónde hay brisa, qué tan lejos está el
+  cofre. Una regla de inferencia se escribe con ellas. Lean la lista de
+  su mundo completa antes de pensar la regla, porque casi siempre hay una
+  consulta que ya calcula la mitad del trabajo.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 2. Escribir la regla en palabras}
+
+\begin{haga}
+  Tomen la regla que trajeron de tarea, o busquen una nueva mirando los
+  tropiezos de \cd{python3 semana2/trazar.py MUNDO}. Escríbanla en una hoja
+  con esta forma exacta:
+  \begin{center}
+    \emph{Si [algo que se puede calcular con el estado y la decisión],\\
+    entonces esa decisión no lleva a ninguna solución.}
+  \end{center}
+  Debajo, escriban en dos o tres frases por qué es verdadera.
+\end{haga}
+
+\begin{ver}
+  En la cueva, la regla 1 queda así.
+
+  \emph{Regla 1. Si la distancia más corta de la casilla nueva al cofre es
+  mayor que el aceite que queda después de dar el paso, entonces por ahí
+  no se llega.}
+
+  \emph{Por qué es verdadera.} Cada paso gasta una unidad de aceite y
+  acerca a Pixie al cofre a lo sumo una casilla. Así que, si la distancia
+  más corta ya es mayor que el aceite, ningún camino que siga desde ahí
+  llega antes de que se apague el farol.
+\end{ver}
+
+\begin{porque}
+  Una regla de poda es una implicación, y descartar una rama con ella es
+  el \emph{modus ponens} del curso: si la condición se cumple, la
+  conclusión se cumple, y la rama se puede cortar sin recorrerla. Todo
+  depende de que la implicación sea verdadera. Por eso el argumento va
+  antes que el código. Casi todas las reglas de los doce mundos caen en
+  una de tres familias.
+  \begin{itemize}
+    \item \emph{No alcanza}: lo que falta es más de lo que queda (aceite,
+      empujes, impulsos, llaves, puentes, espacio).
+    \item \emph{Sin salida}: el estado nuevo ya no tiene arreglo, aunque
+      todavía no rompa ninguna regla (una caja en una esquina, un hueco
+      demasiado pequeño).
+    \item \emph{Sin opciones}: a alguien que todavía no se ha ubicado ya no
+      le queda ningún lugar posible.
+  \end{itemize}
+\end{porque}
+
+% ====================================================================
+\section*{Paso 3. Probarla a mano en la consola}
+
+\begin{haga}
+  Abran la consola de la semana 1 y calculen la condición de su regla en
+  dos estados: uno donde no debería cumplirse y otro donde sí.
+\begin{lstlisting}[style=orden]
+python3 -i semana1/consola.py MUNDO
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+  En la cueva, al comienzo la condición da \cd{False}. Después del camino
+  que lleva a Pixie a la fila 5, columna 6, el paso hacia abajo la cumple.
+\begin{lstlisting}[style=sale]
+Listo. Tienen: mundo, caso, estado y opciones (2). Para salir: exit()
+>>> estado
+{'camino': [(5, 1)]}
+>>> opciones
+[(4, 1), (5, 2)]
+>>> caso["cofre"]
+(1, 4)
+>>> d = opciones[0]
+>>> mundo.decir(caso, d)
+'paso a la fila 5, columna 2'
+>>> mundo.distancia(d, caso["cofre"])
+6
+>>> mundo.aceite(caso, estado) - 1
+8
+>>> mundo.distancia(d, caso["cofre"]) > mundo.aceite(caso, estado) - 1
+False
+>>> otro = {"camino": [(5, 1), (5, 2), (5, 3), (4, 3), (4, 4), (4, 5)]}
+>>> mundo.opciones(caso, otro)
+[(3, 5), (5, 5)]
+>>> d = (5, 5)
+>>> mundo.distancia(d, caso["cofre"])
+5
+>>> mundo.aceite(caso, otro) - 1
+3
+>>> mundo.distancia(d, caso["cofre"]) > mundo.aceite(caso, otro) - 1
+True
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Escribir la condición en la consola antes que en el archivo tiene dos
+  ventajas. Los errores de Python salen de a uno y en la línea exacta. Y
+  ven los números con los que la regla decide: en el segundo estado,
+  la casilla nueva está a 5 pasos del cofre y quedan 3 de aceite. Para
+  encontrar un estado donde la condición se cumpla, busquen en la salida
+  de \cd{trazar.py} un tropiezo y copien el estado que lo precede. En la
+  consola, el diccionario del estado se escribe igual que como lo muestra
+  Python.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 4. Abrir el lugar de las reglas}
+
+\begin{haga}
+  Esto lo hace una sola persona.
+\begin{lstlisting}[style=orden]
+python3 semana3/agregar_reglas.py MUNDO
+git --no-pager diff equipo/g3_MUNDO.py
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Cambiado: equipo/g3_cueva.py tiene ahora regla_1 (vacia) y pregunta a las reglas antes de cada decision.
+Creado:   equipo/INFORME.md con las cinco preguntas del informe.
+\end{lstlisting}
+  El \emph{diff} muestra lo que se agregó:
+\begin{lstlisting}[style=sale]
+diff --git a/equipo/g3_cueva.py b/equipo/g3_cueva.py
+index 49241b3..89fb23e 100644
+--- a/equipo/g3_cueva.py
++++ b/equipo/g3_cueva.py
+@@ -5,6 +5,30 @@
+ #   Regla 1. Si ..., entonces ...
+ 
+ 
++# ----------------------------------------------------------------- las reglas
++# Cada regla recibe el estado y una decision que TODAVIA NO se ha tomado.
++# Devuelve True solo si puede asegurar que esa decision no lleva a ninguna
++# solucion. Si no esta segura, devuelve False: en la duda, no se poda.
++# La primera linea del docstring es la frase que sale en la pelicula.
++
++
++def regla_1(mundo, caso, estado, decision):
++    """Regla 1: (escriban aqui la regla en pocas palabras)."""
++    return False
++
++
++REGLAS = [regla_1]          # las reglas que usa el agente; para apagar una, quitenla de esta lista
++
++
++def descartada(mundo, caso, estado, decision):
++    """El texto de la primera regla que descarta la decision, o "" si ninguna la descarta."""
++    for regla in REGLAS:
++        if regla(mundo, caso, estado, decision):
++            return regla.__doc__.strip().split("\n")[0]
++    return ""
++
++
++# ----------------------------------------------------------------- la busqueda (la de la generacion 2, con las reglas)
+ def resolver(mundo, caso, bit):
+     """Busca todas las soluciones del caso. Devuelve cuantas hallo."""
+     return buscar(mundo, caso, mundo.inicio(caso), bit)
+@@ -16,6 +40,10 @@ def buscar(mundo, caso, estado, bit):
+         return 1
+     total = 0
+     for decision in mundo.opciones(caso, estado):
++        regla = descartada(mundo, caso, estado, decision)
++        if regla != "":                                    # una regla asegura que por ahi no hay solucion
++            bit.registrar("podar", estado, regla)
++            continue
+         nuevo = mundo.aplicar(caso, estado, decision)
+         falla = mundo.viola(caso, nuevo)
+         if falla == "":
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  El programa le hace dos cambios a su generación 3. Arriba agrega la
+  función \cd{regla\_1}, que por ahora devuelve \cd{False} y no descarta
+  nada, y la lista \cd{REGLAS}. Abajo, dentro del ciclo de la búsqueda,
+  agrega cuatro líneas: antes de tomar una decisión pregunta a las
+  reglas, y si alguna la descarta anota \cd{podar} y pasa a la siguiente
+  sin aplicarla. Todo lo demás es la generación 2, línea por línea. Esa
+  es la diferencia entre la 2 y la 3: la 2 pregunta si una decisión ya
+  rompió algo; la 3 pregunta además si va a terminar en nada. También se
+  crea \cd{equipo/INFORME.md} con las cinco preguntas del informe.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 5. Escribir la regla 1 en el código}
+
+\begin{haga}
+  Abran \cd{equipo/g3\_MUNDO.py} en su editor y cambien la función
+  \cd{regla\_1} para que calcule la condición del paso 3. Cambien también
+  la primera línea entre comillas triples, que es la frase que saldrá en
+  la película, y la línea \cd{Regla 1. Si ..., entonces ...} del
+  encabezado del archivo. Guarden.
+\end{haga}
+
+\begin{ver}
+  En la cueva la función queda así:
+\begin{lstlisting}[style=sale]
+def regla_1(mundo, caso, estado, decision):
+    """Regla 1: por ahí no alcanza el aceite."""
+    queda = mundo.aceite(caso, estado) - 1                 # el aceite que queda despues de dar el paso
+    return mundo.distancia(decision, caso["cofre"]) > queda
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  La regla recibe el estado y una decisión que todavía no se ha tomado.
+  Devuelve \cd{True} solo si puede asegurar que esa decisión no lleva a
+  ninguna solución. Si no está segura, devuelve \cd{False}. Esa asimetría
+  es deliberada: una regla que no poda cuando podía solo pierde tiempo,
+  pero una regla que poda cuando no debía pierde soluciones. Cuidado con
+  la sangría: el cuerpo de la función va con cuatro espacios, igual que
+  el resto del archivo. Y no olviden el \cd{return}; una función sin él
+  devuelve \cd{None}, que Python trata como falso, y la regla no poda
+  nunca.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 6. Comprobar que es verdadera}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 semana3/probar_regla.py MUNDO
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Reglas de equipo/g3_cueva.py:
+  Regla 1: por ahí no alcanza el aceite.
+
+Nivel 1. La generacion 2 da 10 pasos y 5 tropiezos, y halla 1 solucion(es).
+                  podas  pasos que evita tropiezos que evita   veredicto
+  regla 1             1                0                  1   bien
+
+Nivel 2. La generacion 2 da 24 pasos y 15 tropiezos, y halla 1 solucion(es).
+                  podas  pasos que evita tropiezos que evita   veredicto
+  regla 1            10                8                 13   bien
+
+Nivel 3. La generacion 2 da 68 pasos y 62 tropiezos, y halla 1 solucion(es).
+                  podas  pasos que evita tropiezos que evita   veredicto
+  regla 1             8               53                 58   bien
+
+Ninguna regla descarto una solucion en los niveles probados.
+Con todas juntas, la generacion 3 deberia dar en la tabla: pasos y tropiezos de la
+generacion 2 menos los que evita, y tantas podas como las de la ultima fila.
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  El programa recorre el árbol completo de la generación 2 en los niveles
+  1, 2 y 3, y en cada decisión le pregunta a la regla si la descartaría.
+  Como recorre todo, sabe cuántas soluciones había debajo de cada
+  decisión. Una regla es falsa si descarta una sola decisión con alguna
+  solución debajo, y entonces el programa muestra el estado y la decisión
+  exactos. Si es verdadera, dice cuánto ahorra: cuántas podas hace y
+  cuántos pasos y tropiezos de la generación 2 evita. En el nivel 3 de la
+  cueva, la regla del aceite evita 53 de 68 pasos y 58 de 62 tropiezos.
+  Con un número después del mundo se prueban otros niveles:
+  \cd{python3 semana3/probar\_regla.py MUNDO 4}.
+\end{porque}
+
+\begin{ojo}
+  Que el programa no encuentre un contraejemplo en los niveles probados
+  no demuestra que la regla sea verdadera. Lo que la demuestra es el
+  argumento del paso 2. El programa sirve para encontrar argumentos
+  equivocados, y los encuentra muy bien.
+\end{ojo}
+
+% ====================================================================
+\section*{Paso 7. Guardar la regla}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+git add equipo
+git commit -m "Regla 1: el aceite"
+\end{lstlisting}
+  Cambien el mensaje por el nombre de su regla.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+[main 99db581] Regla 1: el aceite
+ 2 files changed, 58 insertions(+), 1 deletion(-)
+ create mode 100644 equipo/INFORME.md
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Guardan aquí, antes de seguir, porque el paso 8 va a dañar la regla a
+  propósito. Con el \emph{commit} hecho, volver a la versión buena es un
+  solo comando. El \cd{INFORME.md} entra en este \emph{commit} porque lo
+  creó el paso 4.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 8. Una regla falsa, a propósito}
+
+\begin{haga}
+  Cambien la regla 1 por una que suene razonable pero que no hayan
+  pensado con cuidado. Por ejemplo, una versión más ambiciosa de la suya.
+  En la cueva probamos «si el paso aleja a Pixie del cofre, entonces no
+  sirve»:
+\begin{lstlisting}[style=orden]
+def regla_1(mundo, caso, estado, decision):
+    """Regla 1: ese paso aleja a Pixie del cofre."""
+    aqui = estado["camino"][-1]
+    return mundo.distancia(decision, caso["cofre"]) > mundo.distancia(aqui, caso["cofre"])
+\end{lstlisting}
+  Guarden y corran el probador y la tabla:
+\begin{lstlisting}[style=orden]
+python3 semana3/probar_regla.py MUNDO
+python3 semana2/tabla.py
+\end{lstlisting}
+  Al terminar, vuelvan a la regla buena:
+\begin{lstlisting}[style=orden]
+git restore equipo/g3_MUNDO.py
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Reglas de equipo/g3_cueva.py:
+  Regla 1: ese paso aleja a Pixie del cofre.
+
+Nivel 1. La generacion 2 da 10 pasos y 5 tropiezos, y halla 1 solucion(es).
+                  podas  pasos que evita tropiezos que evita   veredicto
+  regla 1             2                5                  2   FALSA
+
+  La regla 1 es FALSA. Descarto "paso a la fila 5, columna 6" desde el estado
+     {'camino': [(5, 1), (5, 2), (5, 3), (4, 3), (4, 4)]}
+  y por ahi habia 1 solucion(es). Una regla verdadera nunca descarta una solucion.
+
+Nivel 2. La generacion 2 da 24 pasos y 15 tropiezos, y halla 1 solucion(es).
+                  podas  pasos que evita tropiezos que evita   veredicto
+  regla 1            10                8                 13   bien
+
+Nivel 3. La generacion 2 da 68 pasos y 62 tropiezos, y halla 1 solucion(es).
+                  podas  pasos que evita tropiezos que evita   veredicto
+  regla 1             8               53                 58   bien
+
+Hay reglas falsas. Corrijanlas o quitenlas de REGLAS antes de seguir.
+\end{lstlisting}
+  Y en la tabla, la generación 3 del nivel 1 halla 0 soluciones:
+\begin{lstlisting}[style=sale]
+nivel  generacion                   soluciones    pasos  tropiezos   deduce   poda
+1      Generación 1 · a ciegas               1       94         28        0      0
+1      Generación 2 · con hilo               1       10          5        0      0
+1      Generación 3 · sin nombre             0        5          3        0      2
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Esta regla parece sensata y en los niveles 2, 3 y 4 da exactamente los
+  mismos números que la regla del aceite. Solo el nivel 1 la delata: el
+  único camino al cofre da un rodeo, y en ese rodeo hay un paso que aleja
+  a Pixie. La tabla lo confirma, porque la generación 3 del nivel 1 deja
+  de hallar la solución. Así se ve una regla falsa: ahorra trabajo y
+  pierde respuestas. Por eso en la tabla se mira primero la columna de
+  soluciones y después las demás. El \cd{git restore} devuelve el archivo
+  a como estaba en el último \emph{commit}, que es el del paso 7.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 9. La tabla con la regla}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 semana2/tabla.py
+\end{lstlisting}
+  Antes de mirar la salida, calculen con el paso 6 qué debería salir en
+  la fila de la generación 3 del nivel 3.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Corriendo las tres generaciones en los cuatro niveles. Puede tardar hasta un minuto...
+nivel  generacion                   soluciones    pasos  tropiezos   deduce   poda
+1      Generación 1 · a ciegas               1       94         28        0      0
+1      Generación 2 · con hilo               1       10          5        0      0
+1      Generación 3 · sin nombre             1       10          4        0      1
+2      Generación 1 · a ciegas               1      157         60        0      0
+2      Generación 2 · con hilo               1       24         15        0      0
+2      Generación 3 · sin nombre             1       16          2        0     10
+3      Generación 1 · a ciegas               1      486        210        0      0
+3      Generación 2 · con hilo               1       68         62        0      0
+3      Generación 3 · sin nombre             1       15          4        0      8
+4      Generación 1 · a ciegas               1     2284       1039        0      0
+4      Generación 2 · con hilo               1       36         26        0      0
+4      Generación 3 · sin nombre             1       20          5        0     10
+Guardada en equipo/tabla.txt (0 segundos).
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  La predicción se hace restando. En el nivel 3, la generación 2 da 68
+  pasos y 62 tropiezos; la regla evita 53 y 58; así que la generación 3
+  debería dar 15 pasos y 4 tropiezos, con 8 podas. Es lo que sale. Si en
+  su mundo la cuenta no cuadra, la generación 3 no está haciendo lo que
+  el probador cree, y casi siempre es porque la regla mira algo distinto
+  de lo que reciben sus argumentos. Esta tabla cumple las tres
+  comprobaciones del enunciado: las tres generaciones hallan lo mismo, la
+  3 tropieza menos que la 2 en el nivel 3, y la columna de podas es mayor
+  que cero.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 10. La regla 2}
+
+\begin{haga}
+  Repitan los pasos 2, 3, 5 y 6 con una segunda regla. En el código,
+  escriban la función \cd{regla\_2} debajo de \cd{regla\_1} y agréguenla a
+  la lista. Después, \cd{probar\_regla.py} y \cd{tabla.py}.
+\end{haga}
+
+\begin{ver}
+  En la cueva, la regla 2 descarta los pasos que entran a un callejón:
+\begin{lstlisting}[style=sale]
+def regla_2(mundo, caso, estado, decision):
+    """Regla 2: ese paso entra a un callejón sin salida."""
+    if decision == caso["cofre"]:
+        return False
+    camino = estado["camino"] + [decision]
+    salidas = [v for v in mundo.vecinas(caso, decision) if v not in camino]
+    return len(salidas) == 0
+
+
+REGLAS = [regla_1, regla_2]          # las reglas que usa el agente; para apagar una, quitenla de esta lista
+\end{lstlisting}
+  El probador muestra cada regla por separado y las dos juntas:
+\begin{lstlisting}[style=sale]
+Reglas de equipo/g3_cueva.py:
+  Regla 1: por ahí no alcanza el aceite.
+  Regla 2: ese paso entra a un callejón sin salida.
+
+Nivel 1. La generacion 2 da 10 pasos y 5 tropiezos, y halla 1 solucion(es).
+                  podas  pasos que evita tropiezos que evita   veredicto
+  regla 1             1                0                  1   bien
+  regla 2             1                0                  1   bien
+  todas juntas        1                0                  1   bien
+
+Nivel 2. La generacion 2 da 24 pasos y 15 tropiezos, y halla 1 solucion(es).
+                  podas  pasos que evita tropiezos que evita   veredicto
+  regla 1            10                8                 13   bien
+  regla 2             5                0                  5   bien
+  todas juntas       10                8                 13   bien
+
+Nivel 3. La generacion 2 da 68 pasos y 62 tropiezos, y halla 1 solucion(es).
+                  podas  pasos que evita tropiezos que evita   veredicto
+  regla 1             8               53                 58   bien
+  regla 2            11                0                 11   bien
+  todas juntas        9               53                 59   bien
+
+Ninguna regla descarto una solucion en los niveles probados.
+Con todas juntas, la generacion 3 deberia dar en la tabla: pasos y tropiezos de la
+generacion 2 menos los que evita, y tantas podas como las de la ultima fila.
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  La regla 2 de la cueva es verdadera y hace 11 podas en el nivel 3, pero
+  no evita ningún paso. Solo anticipa tropiezos que la generación 2 ya
+  habría tenido al primer intento, porque \cd{viola} detecta el callejón
+  apenas Pixie entra. Juntas, además, las dos reglas evitan un solo
+  tropiezo más que la regla 1 sola, porque casi todo lo que corta la 2
+  ya lo había cortado la 1. Las reglas no se suman. La fila \emph{todas
+  juntas} es la que va a coincidir con la tabla, y la que se compara con
+  la generación 2 en el informe.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 11. Ponerle nombre y ver la película}
+
+\begin{haga}
+  En \cd{equipo/correr.py}, busquen la línea de la generación 3 y cambien
+  \cd{"Generación 3 · sin nombre"} y su descripción por las suyas. En la
+  cueva quedó así:
+\begin{lstlisting}[style=orden]
+(g3_cueva, "Generación 3 · la que cuenta", "Antes de cada paso mira si le alcanza el aceite y si hay salida.", 3),
+\end{lstlisting}
+  Guarden y corran:
+\begin{lstlisting}[style=orden]
+python3 equipo/correr.py
+\end{lstlisting}
+  Abran la película, pausen en el tercer capítulo y opriman \textbf{Al
+  azar} hasta caer en una poda. Cada integrante explica una: qué regla
+  la hizo y por qué esa decisión no llevaba a nada.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Generación 1 · a ciegas      soluciones 1 | pasos 157, tropiezos 60, deduce 0, poda 0
+Generación 2 · con hilo      soluciones 1 | pasos 24, tropiezos 15, deduce 0, poda 0
+Generación 3 · la que cuenta soluciones 1 | pasos 16, tropiezos 2, deduce 0, poda 10
+Pelicula lista: equipo/cueva_sala_nivel2.html (3 capitulos, 158 escenas distintas, 744 kB). Abrala con doble clic.
+\end{lstlisting}
+  En el tercer capítulo aparece un contador de podas arriba a la
+  derecha, y cada poda muestra la frase de la regla que la produjo.
+\end{ver}
+
+\begin{porque}
+  El nombre de la generación 3 es lo primero que el público lee en el
+  tercer capítulo, así que conviene que diga lo que el agente hace
+  distinto. La película no agrega nada a la bitácora: cada poda es un
+  \cd{bit.registrar("podar", ...)} de la línea que agregó el paso 4, y su
+  frase es la primera línea del docstring de la regla. En la semana 4 el
+  narrador explicará esas podas con voz.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 12. Las reglas en el informe}
+
+\begin{haga}
+  Abran \cd{equipo/INFORME.md} y llenen la sección 3: cada regla como
+  implicación, el argumento de por qué es verdadera (el del paso 2) y lo
+  que mostró el probador en el nivel 3. Llenen también la sección 4 con
+  la tabla nueva, que quedó en \cd{equipo/tabla.txt}.
+\end{haga}
+
+\begin{ver}
+  Algo como esto, con sus reglas:
+\begin{lstlisting}[style=sale]
+## 3. Las reglas
+
+**Regla 1.** Si la distancia más corta de la casilla nueva al cofre es mayor
+que el aceite que queda después del paso, entonces por ahí no se llega.
+
+Por qué es verdadera: cada paso gasta una unidad de aceite y acerca a Pixie
+al cofre a lo sumo una casilla.
+
+En el nivel 3 hace 8 podas y evita 53 pasos y 58 tropiezos de la generación 2.
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  El informe es donde se califica el argumento, y la sustentación es
+  donde se comprueba que cada integrante lo entiende. Escribirlo ahora,
+  con la regla recién pensada, cuesta mucho menos que reconstruirlo en la
+  semana 5. GitHub muestra los archivos \cd{.md} con formato: abran el
+  suyo en la página del repositorio para ver cómo queda.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 13. Subir el trabajo}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+git add equipo
+git status --short
+git commit -m "Semana 3: dos reglas, tabla y pelicula con poda"
+git push
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+M  equipo/correr.py
+M  equipo/cueva_sala_nivel2.html
+M  equipo/g3_cueva.py
+M  equipo/tabla.txt
+\end{lstlisting}
+\begin{lstlisting}[style=sale]
+[main 2bdb985] Semana 3: dos reglas, tabla y pelicula con poda
+ 4 files changed, 18 insertions(+), 7 deletions(-)
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Igual que la semana pasada: el \cd{status} es la última revisión antes
+  de guardar, y lo que no está en GitHub no cuenta. Si el \cd{push} es
+  rechazado, un compañero subió algo antes; la entrada 19 del manual de
+  git dice qué hacer.
+\end{porque}
+
+% ====================================================================
+\section*{Si algo sale mal}
+
+\begin{falla}{\cd{IndentationError: unindent does not match any outer indentation level}}
+  Una línea de la regla tiene una sangría distinta de las demás. Dentro
+  de una función, cada línea va con cuatro espacios; dentro de un
+  \cd{if}, con ocho. No mezclen espacios con tabuladores.
+\end{falla}
+
+\begin{falla}{\cd{TypeError: aceite() missing 1 required positional argument: 'estado'}}
+  Llamaron una consulta con menos datos de los que pide. Corran el paso 1
+  y miren qué recibe cada consulta: \cd{aceite(caso, estado)} necesita
+  los dos.
+\end{falla}
+
+\begin{falla}{\cd{NameError: name 'distancia' is not defined}}
+  Las consultas son del mundo, así que se escriben con \cd{mundo.}
+  adelante: \cd{mundo.distancia(...)}.
+\end{falla}
+
+\begin{falla}{\cd{La regla 1 fallo con un error de Python en el nivel 1, con el estado}}
+  El probador encontró un estado donde la regla se cae, y lo muestra
+  junto con la decisión y el error. Copien ese estado en la consola del
+  paso 3 y repitan el cálculo ahí, línea por línea.
+\end{falla}
+
+\begin{falla}{la regla dice «no se uso» en todos los niveles}
+  La condición nunca se cumple. Revisen que la función tenga
+  \cd{return}, que la regla esté en la lista \cd{REGLAS}, y que en la
+  consola haya un estado donde la condición dé \cd{True}.
+\end{falla}
+
+\begin{falla}{\cd{No existe equipo/g3\_MUNDO.py. Hagan primero el paso 7 de la guia de la semana 2.}}
+  Eso mismo: falta preparar la carpeta del equipo con la guía de la
+  semana 2.
+\end{falla}
+
+\begin{falla}{\cd{equipo/g3\_MUNDO.py ya no es la copia de la generacion 2 y no tiene la lista REGLAS.}}
+  Alguien cambió la generación 3 a mano antes del paso 4. Llamen al
+  profesor.
+\end{falla}
+
+\begin{falla}{en la tabla, la generación 3 halla menos soluciones que la 2}
+  Una regla es falsa. Córranla en el probador con los cuatro niveles
+  (\cd{python3 semana3/probar\_regla.py MUNDO 1 2 3 4}) y lean el estado
+  que muestra.
+\end{falla}
+
+% ====================================================================
+\section*{Límites de lo que hicieron hoy}
+
+\begin{itemize}
+  \item El probador solo encuentra reglas falsas en los niveles que
+    recorre. Una regla que pasa los cuatro niveles puede ser falsa en un
+    quinto. La garantía es el argumento del paso 2.
+  \item Las reglas de esta guía solo miran el estado y la decisión. La
+    generación 3 de referencia de la cueva (\cd{ejemplo\_cueva/g3\_rastreador.py})
+    va más lejos: lleva una libreta con lo que aprende, que no se borra al
+    retroceder, y con ella \emph{deduce} dónde están los pozos. Ese tipo de
+    regla no se puede probar con \cd{probar\_regla.py}. Si quieren
+    intentarlo, lean la sección 6 de \cd{MANUAL\_PILOTO.md} y hablen con el
+    profesor antes.
+  \item En la cueva, la regla del aceite hace casi todo el trabajo. En su
+    mundo puede pasar que la primera regla ahorre poco y la segunda mucho.
+    Las cifras dependen del mundo y de los niveles.
+\end{itemize}
+
+% ====================================================================
+\section*{Tarea para la próxima sesión}
+
+\begin{enumerate}
+  \item Terminen la regla 2 si no alcanzaron, con su argumento en el
+    informe.
+  \item Cada integrante elige una poda de la película y escribe en su
+    bitácora de IA (\cd{equipo/ia\_NOMBRE.md}) qué regla la produjo y por
+    qué esa decisión no llevaba a ninguna solución.
+  \item Vean de nuevo la película de la cueva con narrador
+    (\cd{python3 ejemplo\_cueva/correr.py}) y anoten tres momentos de la
+    película de su mundo donde un narrador tendría algo que explicar: un
+    tropiezo, un retroceso y una poda. Con eso empieza el guion de la
+    semana 4.
+\end{enumerate}
+
+% ====================================================================
+\section*{Apéndice. Por dónde empezar en cada mundo}
+
+La columna «A mejorar» son los pasos y tropiezos de la generación 2 en el
+nivel 3: su generación 3 debe tropezar menos. Las consultas son las que
+más suelen servir, entre las que muestra el paso 1. La pregunta no es la
+regla; es por dónde mirar si se atascan.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}l r >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  Mundo & A mejorar & Consultas & Pregunta para empezar \\
+  \midrule
+\cd{cofre} & 40 / 70 & \cd{llaves, en\_el\_piso, faltan, trampa} & Si las llaves en la mano más las que siguen en el piso no alcanzan para las puertas que faltan, ¿hay forma de llegar al cofre? ¿Qué gana Pixie abriendo una puerta trampa? \\
+\cd{fiesta} & 887 / 1354 & \cd{enemigos, vecinas, sillas\_libres, pendiente} & Con la gente que ya está sentada, ¿le queda alguna silla posible a cada invitado que falta? \\
+\cd{bodega} & 212 / 335 & \cd{arrinconada, quedan, distancia} & Si una caja queda en una esquina que no es muelle, ¿se puede volver a sacar? ¿Alcanzan los empujes que quedan? \\
+\cd{vecindario} & 361 / 335 & \cd{cumple, cosas\_de\_pista, pendiente} & Cuando una pista nombra dos cosas y una ya tiene casa, ¿cuántas casas le quedan posibles a la otra? \\
+\cd{archipielago} & 67 / 134 & \cd{pide, puentes\_de, pares\_de} & ¿Puede cada isla recibir todavía los puentes que le faltan con los pares que no se han decidido? \\
+\cd{hielo} & 19 / 13 & \cd{impulsos, destinos, deslizar} & ¿Alcanzan los impulsos que quedan? ¿Hay casillas desde las que ningún deslizamiento lleva a la salida? \\
+\cd{candado} & 67 / 603 & \cd{cuentas, cumple} & Si con las ruedas que faltan ya no alcanzan a aparecer los dígitos que exige una pista, ¿vale la pena seguir? \\
+\cd{campamento} & 60 / 156 & \cd{junto\_al\_arbol, choque, carpas\_en\_fila} & Si a alguien que falta no le queda ninguna casilla junto a su árbol donde quepa su carpa, ¿hay solución? \\
+\cd{trasteo} & 95 / 1136 & \cd{huecos, faltan, tamano} & Si queda un hueco más pequeño que el mueble más pequeño que falta, ¿se puede llenar? \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

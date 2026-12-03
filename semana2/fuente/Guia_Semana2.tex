@@ -1,0 +1,916 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}
+  {\usepackage[spanish,es-noshorthands,es-tabla]{babel}}
+  {\usepackage[provide=*]{babel}\babelprovide[import=es, main]{spanish}}
+\usepackage{mathpazo}
+\linespread{1.06}
+\usepackage[margin=2.3cm,top=2.4cm,bottom=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{psKey}{RGB}{0,80,160}
+\definecolor{psStr}{RGB}{160,60,0}
+\definecolor{resalte}{RGB}{180,0,60}
+\definecolor{confiable}{RGB}{0,120,60}
+\definecolor{noconfiable}{RGB}{200,110,0}
+\definecolor{humano}{RGB}{0,80,160}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{secnumdepth}{1}
+\titleformat{\section}{\Large\sffamily\bfseries\color{humano}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\large\sffamily\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{gray}{Guía de la semana 2 · El hilo}}
+\fancyhead[R]{\small\sffamily\textcolor{gray}{\leftmark}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+\tcbset{enhanced, breakable, boxrule=0.6pt, arc=2pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fonttitle=\sffamily\bfseries\small, before skip=8pt, after skip=8pt}
+\newtcolorbox{idea}{unbreakable, colback=confiable!6, colframe=confiable!75!black, title={La idea en una frase}}
+\newtcolorbox{haga}{colback=humano!5, colframe=humano!75!black, title={Hágalo}}
+\newtcolorbox{ojo}{unbreakable, colback=resalte!5, colframe=resalte!80!black, title={Ojo}}
+\newtcolorbox{falla}[1]{unbreakable, colback=noconfiable!7, colframe=noconfiable!85!black, title={Si sale: #1}}
+
+\newtcolorbox{ver}{colback=black!3, colframe=black!55, title={Qué deben ver}}
+\newtcolorbox{porque}{unbreakable, colback=confiable!6, colframe=confiable!75!black, title={Por qué se hace así}}
+\newcommand{\cd}[1]{\texttt{\small #1}}
+\lstset{basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, breaklines=true,
+  keywordstyle=\color{psKey}\bfseries, commentstyle=\color{gray}\itshape,
+  stringstyle=\color{psStr},
+  backgroundcolor=\color{black!4}, frame=leftline, rulecolor=\color{psKey!40},
+  framesep=6pt, xleftmargin=8pt, aboveskip=0.5em, belowskip=0.5em,
+  literate={¡}{{\textexclamdown{}}}1 {·}{{\textperiodcentered{}}}1 {¿}{{\textquestiondown{}}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ñ}{{\~N}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ñ}{{\~n}}1 {ó}{{\'o}}1 {ú}{{\'u}}1}
+
+\usepackage{graphicx}
+\lstdefinestyle{sale}{basicstyle=\ttfamily\scriptsize, backgroundcolor=\color{white}, frame=none, xleftmargin=0pt, language={}, breaklines=true}
+\lstdefinestyle{orden}{language={}, basicstyle=\ttfamily\small, breaklines=true}
+\newtcolorbox{nota}[1]{unbreakable, colback=noconfiable!7, colframe=noconfiable!85!black, title={#1}}
+
+\begin{document}
+\sloppy
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{humano} Guía de la semana 2}\\[0.4em]
+  {\large El hilo: leer el agente y ponerlo a correr en su mundo}\\[0.6em]
+  {\sffamily\small\color{gray} Proyecto final de Introducción a las Ciencias de la Computación\\
+  Prof.\ Carlos Manuel Orrego Franco · UNAL Manizales · 2 de diciembre de 2026}
+\end{center}
+
+\begin{idea}
+  Hoy leen línea por línea las dos generaciones que les entregamos y las
+  ven trabajar sobre su mundo. Al final de la sesión existen cuatro cosas
+  que hoy no existen: la carpeta \cd{equipo/} corriendo su mundo con tres
+  generaciones, la tabla de los cuatro niveles en \cd{equipo/tabla.txt},
+  la película del nivel 2 y la foto del árbol del nivel 1.
+\end{idea}
+
+\textbf{Antes de empezar.} Si su equipo no terminó la semana 1, terminen
+primero los pasos 8 a 10 de la guía de su mundo, en \cd{semana1/guias/}.
+Esta guía supone que la carpeta \cd{equipo/} existe y está subida.
+
+\textbf{Una guía para todos los mundos.} Esta guía es la misma para los
+nueve equipos. Donde aparece \cd{MUNDO}, escriban la carpeta de su mundo:
+\cd{cofre}, \cd{fiesta}, \cd{bodega}, \cd{vecindario}, \cd{archipielago},
+\cd{hielo}, \cd{candado}, \cd{campamento} o \cd{trasteo}. Las cajas grises
+muestran lo que sale en \textbf{el cofre}, que tiene el árbol más pequeño.
+En su mundo las palabras cambian y la forma es la misma. Los números que
+deben salirles a ustedes están en el apéndice, al final, y sirven para
+saber si van bien.
+
+\textbf{Cómo usar esta guía.} Son catorce pasos y van en orden. La caja
+azul dice qué escribir, la gris muestra lo que sale, la verde explica por
+qué. Todos los comandos se escriben desde la carpeta principal de su
+repositorio. En Windows, donde dice \cd{python3} puede que deban escribir
+\cd{python}. Si algo se ve distinto, paren y miren las cajas naranjas del
+final o el \cd{PRIMEROS\_AUXILIOS\_GIT.md} del repositorio.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  Paso & Qué hacen & Archivo \\
+  \midrule
+  0 & Ponerse al día & \\
+  1 & Leer la generación 2 con números de línea & \cd{semana2/leer.py} \\
+  2 & Ver el árbol con la línea que hizo cada cosa & \cd{semana2/trazar.py} \\
+  3 & Predecir el evento que sigue & \cd{semana2/trazar.py} \\
+  4 & Ver la única diferencia entre G1 y G2 & \cd{git diff} \\
+  5 & Ver a la generación 1 en el mismo nivel & \cd{semana2/trazar.py} \\
+  6 & Contar cuántas preguntas hace cada una & \cd{semana2/contar.py} \\
+  7 & Apuntar la carpeta del equipo a su mundo & \cd{semana2/preparar.py} \\
+  8 & Leer con git lo que cambió & \cd{git status}, \cd{git diff} \\
+  9 & Quitar lo que era de la cueva & \cd{git rm} \\
+  10 & La tabla de los cuatro niveles & \cd{semana2/tabla.py} \\
+  11 & La película del nivel 2 & \cd{equipo/correr.py} \\
+  12 & La foto del árbol & \\
+  13 & Subir el trabajo & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ====================================================================
+\section*{Paso 0. Ponerse al día}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+git pull
+git pull --no-edit curso main
+ls semana2
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+  Cada \cd{pull} termina con \cd{Already up to date.} o con una lista de
+  archivos que llegaron. El \cd{ls} muestra los programas de hoy:
+\begin{lstlisting}[style=sale]
+Guia_Semana2.pdf  comun.py  contar.py  fuente  leer.py  preparar.py  tabla.py  trazar.py
+\end{lstlisting}
+  En Windows, \cd{ls} muestra una tabla con más columnas; lo que importa
+  son los nombres.
+  Además llegan \cd{GUIA\_0.md} y las guías de la semana 1 con una
+  corrección: el nombre de la carpeta del repositorio ya no se supone.
+\end{ver}
+
+\begin{porque}
+  El primer \cd{pull} trae lo que subieron sus compañeros a \cd{origin},
+  el repositorio del equipo. El segundo trae lo que publicó el profesor en
+  \cd{curso}. El orden importa poco, pero los dos van antes de tocar nada:
+  así nadie trabaja sobre una copia vieja. Si alguno de los dos responde
+  con \cd{error} o \cd{CONFLICT}, no sigan; busquen el mensaje en
+  \cd{PRIMEROS\_AUXILIOS\_GIT.md}.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 1. Leer la generación 2 con números de línea}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 semana2/leer.py g2
+\end{lstlisting}
+  Léanla en voz alta, una persona por bloque. Las líneas 1 a 6 son
+  comentarios; el programa empieza en la 9.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+  1 | # g2_con_hilo.py  ---  generacion 2: revisar en cada paso y devolverse a tiempo
+  2 | #
+  3 | # La unica diferencia con la generacion 1 es DONDE se pregunta por las reglas:
+  4 | # aqui se pregunta despues de cada decision, no al final. Si la decision ya
+  5 | # rompe una regla, no se sigue por ahi.
+  6 | # Tampoco sabe nada de la hacienda: sirve igual en cualquier otro mundo.
+  7 | 
+  8 | 
+  9 | def resolver(mundo, caso, bit):
+ 10 |     """Busca todas las soluciones del caso. Devuelve cuantas hallo."""
+ 11 |     return buscar(mundo, caso, mundo.inicio(caso), bit)
+ 12 | 
+ 13 | 
+ 14 | def buscar(mundo, caso, estado, bit):
+ 15 |     if mundo.completo(caso, estado):                       # caso base: todo decidido y nada roto
+ 16 |         bit.registrar("solucion", estado, mundo.respuesta(caso, estado))
+ 17 |         return 1
+ 18 |     total = 0
+ 19 |     for decision in mundo.opciones(caso, estado):
+ 20 |         nuevo = mundo.aplicar(caso, estado, decision)
+ 21 |         falla = mundo.viola(caso, nuevo)
+ 22 |         if falla == "":
+ 23 |             bit.registrar("avanzar", nuevo, mundo.decir(caso, decision))
+ 24 |             total = total + buscar(mundo, caso, nuevo, bit)
+ 25 |             bit.registrar("retroceder", estado)            # el hilo: volver a donde estaba
+ 26 |         else:
+ 27 |             bit.registrar("rechazar", nuevo, falla)
+ 28 |     return total
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Estas veinte líneas son todo el agente de la generación 2, y sirven sin
+  cambios en los doce mundos porque solo usan las funciones del contrato.
+  Conviene leerlas con tres preguntas. La primera es dónde termina la
+  búsqueda. Termina en la línea 15, cuando ya no queda nada por decidir:
+  es el caso base de la recursión que vimos en el capítulo 2. La segunda
+  es dónde se decide. Se decide en el ciclo de la línea 19, que prueba
+  cada opción en orden. La tercera es dónde se devuelve el agente. Se
+  devuelve en la línea 25, que se ejecuta cuando la llamada de la línea 24
+  ya terminó de explorar todo lo que había debajo. Las cuatro llamadas a
+  \cd{bit.registrar} (líneas 16, 23, 25 y 27) son las únicas que producen
+  eventos. Todo lo que verán en la película sale de esas cuatro líneas.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 2. Ver el árbol con la línea que hizo cada cosa}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 semana2/trazar.py MUNDO
+\end{lstlisting}
+  Pongan al lado el árbol que dibujaron a mano como tarea de la semana 1.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+G2 sobre cofre, nivel 1.  La sangria es la pila. A la derecha, la linea de g2_con_hilo.py.
+
+   1  avanza abre la puerta C                                            linea 23
+   2  |  avanza abre la puerta A                                         linea 23
+   3  |  |  avanza abre la puerta B                                      linea 23
+   4  |  |  |  avanza va por el cofre                                    linea 23
+   5  |  |  |  |  SOLUCION Pixie abre C, A y B, y llega al cofre         linea 16
+   6  |  |  |  retrocede                                                 linea 25
+   7  |  |  |  tropieza no le quedaba llave para esa puerta              linea 27
+   8  |  |  retrocede                                                    linea 25
+   9  |  |  avanza abre la puerta D                                      linea 23
+  10  |  |  |  tropieza no le quedaba llave para esa puerta              linea 27
+  11  |  |  |  tropieza no le quedaba llave para esa puerta              linea 27
+  12  |  |  retrocede                                                    linea 25
+  13  |  retrocede                                                       linea 25
+  14  |  avanza abre la puerta D                                         linea 23
+  15  |  |  tropieza no le quedaba llave para esa puerta                 linea 27
+  16  |  |  tropieza no le quedaba llave para esa puerta                 linea 27
+  17  |  retrocede                                                       linea 25
+  18  retrocede                                                          linea 25
+  19  avanza abre la puerta D                                            linea 23
+  20  |  tropieza no le quedaba llave para esa puerta                    linea 27
+  21  |  tropieza no le quedaba llave para esa puerta                    linea 27
+  22  retrocede                                                          linea 25
+
+22 eventos: 7 avanza, 7 tropieza, 7 retrocede, 1 solucion. Pila maxima: 4.
+\end{lstlisting}
+  En su mundo, la última línea debe dar los números del apéndice
+  (columnas \emph{Eventos} y \emph{Pila máx.}).
+\end{ver}
+
+\begin{porque}
+  Es la bitácora completa del nivel 1, dibujada como árbol. Cada barra
+  \cd{|} de la izquierda es una decisión tomada, así que la sangría es la
+  pila. Un \cd{avanza} baja un piso; un \cd{retrocede} sube uno; un
+  \cd{tropieza} se queda en su piso, porque la decisión rechazada nunca se
+  tomó. La columna de la derecha dice qué línea del paso 1 escribió cada
+  evento, y siempre es una de las cuatro: 16, 23, 25 o 27. Comparen con
+  su árbol a mano. Cada \cd{avanza} es un nodo y cada \cd{tropieza} es
+  una equis. Si los números no coinciden, busquen la primera fila donde
+  su dibujo se separa de la salida; casi siempre es un \cd{retrocede} que
+  subió a un piso distinto del que ustedes pensaban.
+\end{porque}
+
+\begin{ojo}
+  En el cofre, la solución aparece en el evento 5 y la búsqueda sigue
+  hasta el 22. La generación 2 busca \textbf{todas} las soluciones, porque
+  solo así puede afirmar que la que halló es la única. En la película eso
+  se ve como el agente que sigue caminando después de la celebración.
+\end{ojo}
+
+% ====================================================================
+\section*{Paso 3. Predecir el evento que sigue}
+
+\begin{haga}
+  Corran solo los primeros eventos. El último número dice dónde se
+  detiene.
+\begin{lstlisting}[style=orden]
+python3 semana2/trazar.py MUNDO 1 g2 8
+\end{lstlisting}
+  Sin mirar la salida del paso 2, cada integrante escribe en una hoja qué
+  será el evento 9 y qué línea del agente lo produce. Después comprueben
+  con \cd{python3 semana2/trazar.py MUNDO 1 g2 9}. Repitan con otros
+  números: 12, 15, el que quieran.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+G2 sobre cofre, nivel 1.  La sangria es la pila. A la derecha, la linea de g2_con_hilo.py.
+
+   1  avanza abre la puerta C                                            linea 23
+   2  |  avanza abre la puerta A                                         linea 23
+   3  |  |  avanza abre la puerta B                                      linea 23
+   4  |  |  |  avanza va por el cofre                                    linea 23
+   5  |  |  |  |  SOLUCION Pixie abre C, A y B, y llega al cofre         linea 16
+   6  |  |  |  retrocede                                                 linea 25
+   7  |  |  |  tropieza no le quedaba llave para esa puerta              linea 27
+   8  |  |  retrocede                                                    linea 25
+... (se detuvo en el evento 8)
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Este es el ejercicio de la sustentación, hecho con el computador al
+  lado. Allá el profesor pausa la película en un evento al azar y
+  pregunta qué hizo el agente y qué hará después. Para acertar hay que
+  saber en qué punto del ciclo de la línea 19 quedó el agente. En el
+  cofre, el evento 8 es un \cd{retrocede} en el piso 2: el agente terminó
+  todo lo que había debajo de «abre la puerta B» y vuelve al estado donde
+  había abierto C y A. El evento 9 es la siguiente opción de ese ciclo.
+  Quien no sepa cuál es la siguiente opción puede mirarlo con la consola
+  de la semana 1 (\cd{mundo.opciones}).
+\end{porque}
+
+% ====================================================================
+\section*{Paso 4. Ver la única diferencia entre G1 y G2}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+git --no-pager diff --no-index ejemplo_hacienda/g1_a_ciegas.py ejemplo_hacienda/g2_con_hilo.py
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+  Las líneas con \cd{-} son de la generación 1 y las líneas con \cd{+} son
+  de la generación 2. Las que no tienen signo son iguales en las dos.
+\begin{lstlisting}[style=sale]
+diff --git a/ejemplo_hacienda/g1_a_ciegas.py b/ejemplo_hacienda/g2_con_hilo.py
+index 8805d92..7b82755 100644
+--- a/ejemplo_hacienda/g1_a_ciegas.py
++++ b/ejemplo_hacienda/g2_con_hilo.py
+@@ -1,28 +1,28 @@
+-# g1_a_ciegas.py  ---  generacion 1: ubicar a todos sin mirar nada y revisar al final
++# g2_con_hilo.py  ---  generacion 2: revisar en cada paso y devolverse a tiempo
+ #
+-# Este agente no sabe nada de la hacienda. Solo usa el contrato del mundo:
+-# pregunta que decisiones hay, toma una, y sigue. Cuando ya no queda nada
+-# por decidir, pregunta si el resultado rompe alguna regla.
+-# Como solo usa el contrato, sirve IGUAL en cualquier otro mundo del proyecto.
++# La unica diferencia con la generacion 1 es DONDE se pregunta por las reglas:
++# aqui se pregunta despues de cada decision, no al final. Si la decision ya
++# rompe una regla, no se sigue por ahi.
++# Tampoco sabe nada de la hacienda: sirve igual en cualquier otro mundo.
+ 
+ 
+ def resolver(mundo, caso, bit):
+     """Busca todas las soluciones del caso. Devuelve cuantas hallo."""
+-    return generar(mundo, caso, mundo.inicio(caso), bit)
++    return buscar(mundo, caso, mundo.inicio(caso), bit)
+ 
+ 
+-def generar(mundo, caso, estado, bit):
+-    if mundo.completo(caso, estado):                       # caso base: todo decidido
+-        falla = mundo.viola(caso, estado)
+-        if falla == "":
+-            bit.registrar("solucion", estado, mundo.respuesta(caso, estado))
+-            return 1
+-        bit.registrar("rechazar", estado, falla)
+-        return 0
++def buscar(mundo, caso, estado, bit):
++    if mundo.completo(caso, estado):                       # caso base: todo decidido y nada roto
++        bit.registrar("solucion", estado, mundo.respuesta(caso, estado))
++        return 1
+     total = 0
+     for decision in mundo.opciones(caso, estado):
+-        nuevo = mundo.aplicar(caso, estado, decision)      # decide sin revisar
+-        bit.registrar("avanzar", nuevo, mundo.decir(caso, decision))
+-        total = total + generar(mundo, caso, nuevo, bit)
+-        bit.registrar("retroceder", estado)
++        nuevo = mundo.aplicar(caso, estado, decision)
++        falla = mundo.viola(caso, nuevo)
++        if falla == "":
++            bit.registrar("avanzar", nuevo, mundo.decir(caso, decision))
++            total = total + buscar(mundo, caso, nuevo, bit)
++            bit.registrar("retroceder", estado)            # el hilo: volver a donde estaba
++        else:
++            bit.registrar("rechazar", nuevo, falla)
+     return total
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  \cd{git diff} compara dos versiones de un archivo, y con
+  \cd{--no-index} compara dos archivos cualesquiera. El encabezado y los
+  nombres de las funciones cambian, pero el algoritmo cambia en un solo
+  sitio: la pregunta \cd{mundo.viola}. En la generación 1 se hace dentro
+  del caso base, cuando ya no queda nada por decidir. En la generación 2
+  se hace dentro del ciclo, justo después de cada \cd{aplicar}. Por eso la
+  generación 2 tiene un \cd{else} con un \cd{tropieza} en el ciclo, y la
+  generación 1 lo tiene en el caso base. Mover una pregunta de lugar es
+  toda la vuelta atrás. El \cd{--no-pager} evita que git abra la salida en
+  otro programa; si alguna vez se queda la pantalla quieta con dos puntos
+  abajo, se sale con la tecla \cd{q}.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 5. Ver a la generación 1 en el mismo nivel}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 semana2/trazar.py MUNDO 1 g1 20
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+G1 sobre cofre, nivel 1.  La sangria es la pila. A la derecha, la linea de g1_a_ciegas.py.
+
+   1  avanza abre la puerta C                                            linea 25
+   2  |  avanza abre la puerta A                                         linea 25
+   3  |  |  avanza abre la puerta B                                      linea 25
+   4  |  |  |  avanza va por el cofre                                    linea 25
+   5  |  |  |  |  SOLUCION Pixie abre C, A y B, y llega al cofre         linea 18
+   6  |  |  |  retrocede                                                 linea 27
+   7  |  |  |  avanza abre la puerta D                                   linea 25
+   8  |  |  |  |  avanza va por el cofre                                 linea 25
+   9  |  |  |  |  |  tropieza no le quedaba llave para esa puerta        linea 20
+  10  |  |  |  |  retrocede                                              linea 27
+  11  |  |  |  |  avanza abre la puerta E                                linea 25
+  12  |  |  |  |  |  avanza va por el cofre                              linea 25
+  13  |  |  |  |  |  |  tropieza no le quedaba llave para esa puerta     linea 20
+  14  |  |  |  |  |  retrocede                                           linea 27
+  15  |  |  |  |  retrocede                                              linea 27
+  16  |  |  |  retrocede                                                 linea 27
+  17  |  |  retrocede                                                    linea 27
+  18  |  |  avanza abre la puerta D                                      linea 25
+  19  |  |  |  avanza abre la puerta B                                   linea 25
+  20  |  |  |  |  avanza va por el cofre                                 linea 25
+... (se detuvo en el evento 20)
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Comparen esta salida con la del paso 2, fila por fila. Hasta el evento 6
+  son idénticas. En el evento 7, la generación 2 tropieza en el piso 3
+  porque al abrir la puerta D ya no le queda llave; la generación 1, en
+  cambio, abre D, baja al piso 5 y solo allí descubre el problema, en la
+  línea 20. Todo lo que hizo entre el evento 7 y el 16 fue trabajo sobre
+  una rama que ya estaba muerta, porque prueba también la puerta E antes
+  de devolverse. Las líneas que aparecen a la derecha son
+  ahora las de \cd{g1\_a\_ciegas.py}: 18, 20, 25 y 27. Si quieren verlas,
+  \cd{python3 semana2/leer.py g1}.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 6. Contar cuántas preguntas hace cada una}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 semana2/contar.py MUNDO
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+nivel  generacion     opciones    aplicar      viola soluciones
+1      G1 a ciegas          83         48         16          1
+1      G2 con hilo          21         14         15          1
+2      G1 a ciegas        2788       1723        661          1
+2      G2 con hilo          57         56         57          1
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  El programa cuenta cuántas veces cada generación llama a tres funciones
+  del mundo. La generación 2 llama a \cd{viola} casi tantas veces como a
+  \cd{aplicar}, porque pregunta después de cada decisión. La generación 1
+  la llama solo al final de cada propuesta completa. Uno esperaría que la
+  generación 2, que pregunta más seguido, preguntara más en total. En el
+  nivel 2 del cofre pasa lo contrario: 57 preguntas contra 661. Preguntar
+  temprano le ahorra todas las decisiones de debajo, y esas decisiones
+  también habrían terminado en preguntas. En algunos mundos la columna
+  \cd{viola} tiene una llamada de más que \cd{aplicar}; es la que hace
+  \cd{respuesta} por dentro al anotar la solución.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 7. Apuntar la carpeta del equipo a su mundo}
+
+\begin{haga}
+  Esto lo hace \textbf{una sola persona} del equipo. Los demás lo reciben
+  en el paso 13 con \cd{git pull}.
+\begin{lstlisting}[style=orden]
+python3 semana2/preparar.py MUNDO
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Cambiado: equipo/correr.py ahora corre el mundo cofre.
+Creado:   equipo/g3_cofre.py (una copia de la generacion 2).
+Vaciado:  equipo/guion.py (era el de la cueva; ahora la pelicula es del nivel 2).
+\end{lstlisting}
+  Si lo corren dos veces, la segunda vez responde que ya estaba listo y no
+  cambia nada.
+\end{ver}
+
+\begin{porque}
+  La carpeta \cd{equipo/} nació como copia de la cueva y su
+  \cd{correr.py} todavía corre la cueva. El programa hace tres cambios.
+  Cambia \cd{correr.py} para que cargue su mundo. Crea su generación 3,
+  \cd{equipo/g3\_MUNDO.py}, que por ahora es una copia exacta de la
+  generación 2; en la semana 3 le agregarán las reglas, y la tabla
+  mostrará cuánto mejora cada una. Y vacía el guion, que hablaba de la
+  cueva; el suyo se escribe en la semana 4. Si \cd{g3\_MUNDO.py} ya
+  existe, el programa no lo toca, para que nunca borre trabajo de ustedes.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 8. Leer con git lo que cambió}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+git status
+git --no-pager diff equipo/correr.py
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+  Primero, el estado. Los nombres de las ramas pueden variar.
+\begin{lstlisting}[style=sale]
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   equipo/correr.py
+	modified:   equipo/guion.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	equipo/g3_cofre.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+\end{lstlisting}
+  Después, el cambio de \cd{correr.py}, con los nombres de su mundo:
+\begin{lstlisting}[style=sale]
+diff --git a/equipo/correr.py b/equipo/correr.py
+index 5fb91f4..8a3d899 100644
+--- a/equipo/correr.py
++++ b/equipo/correr.py
+@@ -1,4 +1,4 @@
+-# correr.py  ---  la pelicula de la cueva
++# correr.py  ---  la pelicula de cofre
+ # Uso:  python3 correr.py            la pelicula del nivel del guion, con narrador
+ #       python3 correr.py 2          la pelicula de otro nivel (sin narrador: el guion es de un nivel)
+ #       python3 correr.py cueva      la misma pelicula con el ambiente de cueva oscura
+@@ -9,7 +9,7 @@ import sys
+ 
+ AQUI = os.path.dirname(os.path.abspath(__file__))
+ sys.path.insert(0, os.path.join(AQUI, "..", "Recursos"))
+-sys.path.insert(0, os.path.join(AQUI, "..", "mundos", "cueva"))        # <- el mundo
++sys.path.insert(0, os.path.join(AQUI, "..", "mundos", "cofre"))        # <- el mundo
+ sys.path.insert(0, os.path.join(AQUI, "..", "ejemplo_hacienda"))       # las generaciones 1 y 2 son LAS MISMAS de la hacienda
+ 
+ import mundo
+@@ -17,13 +17,13 @@ from bitacora import Bitacora
+ from animar3d import animar3d, escribir_guion
+ import g1_a_ciegas
+ import g2_con_hilo
+-import g3_rastreador
++import g3_cofre
+ import guion
+ 
+ GENERACIONES = [   # (agente, nombre, descripcion, eventos por segundo en la pelicula)
+-    (g1_a_ciegas, "Generación 1 · a ciegas", "Camina hasta que no puede más y solo entonces pregunta si sigue vivo.", 25),
+-    (g2_con_hilo, "Generación 2 · con hilo", "Pregunta después de cada paso. Cae, pero se devuelve por el hilo y prueba otro camino.", 8),
+-    (g3_rastreador, "Generación 3 · rastreador", "Lleva una libreta. Siente la brisa, deduce dónde está el pozo y cuenta el aceite.", 3),
++    (g1_a_ciegas, "Generación 1 · a ciegas", "Decide todo y solo al final pregunta si rompió una regla.", 25),
++    (g2_con_hilo, "Generación 2 · con hilo", "Pregunta después de cada decisión y se devuelve apenas algo falla.", 8),
++    (g3_cofre, "Generación 3 · sin nombre", "Por ahora es una copia de la generación 2.", 3),
+ ]
+ VOCES = os.path.join(AQUI, "voces")
+ orden = sys.argv[1] if len(sys.argv) > 1 else ""
+@@ -54,7 +54,7 @@ for (g, nombre, descripcion, ritmo) in GENERACIONES:
+     c = bit.cuenta
+     print("%-28s soluciones %d | pasos %d, tropiezos %d, deduce %d, poda %d" % (nombre, s, c["avanzar"], c["rechazar"], c["deducir"], c["podar"]))
+     capitulos.append((bit, nombre, descripcion, ritmo))
+-animar3d(capitulos, lambda estado: mundo.dibujar(caso, estado), os.path.join(AQUI, "cueva_%s_nivel%d.html" % (ambiente, nivel)),
++animar3d(capitulos, lambda estado: mundo.dibujar(caso, estado), os.path.join(AQUI, "cofre_%s_nivel%d.html" % (ambiente, nivel)),
+          titulo=caso["titulo"], max_eventos=1300,
+-         pregunta="Hay pozos que no se ven y el farol tiene el aceite contado. ¿Por dónde llega Pixie al cofre?",
++         pregunta="¿En qué orden abre Pixie las puertas, si cada llave sirve una vez?",
+          guion=guion.GUION if nivel == guion.NIVEL else None, voces=VOCES)
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  \cd{git status} separa los archivos en tres grupos: los que cambiaron
+  (\emph{modified}), los nuevos que git todavía no sigue
+  (\emph{untracked}) y los que ya están listos para el \emph{commit}.
+  \cd{git diff} muestra, línea por línea, qué cambió en un archivo
+  respecto al último \emph{commit}. Revisar las dos cosas antes de
+  guardar es la costumbre que más errores evita, porque se ve lo que se
+  va a subir antes de subirlo. Lean el \emph{diff}: cambian ocho líneas,
+  todas con el nombre o la pregunta de su mundo. Ninguno toca la lógica de
+  \cd{correr.py}.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 9. Quitar lo que era de la cueva}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+git rm --ignore-unmatch equipo/g3_rastreador.py equipo/cueva_sala_nivel3.html
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+  Una línea \cd{rm} por cada archivo que git estaba siguiendo. En el cofre
+  la película de la cueva no se había subido, así que solo sale una:
+\begin{lstlisting}[style=sale]
+rm 'equipo/g3_rastreador.py'
+\end{lstlisting}
+  Si la película de la cueva está en su carpeta pero no sale aquí, es que
+  nunca la subieron. Pueden borrarla a mano.
+\end{ver}
+
+\begin{porque}
+  \cd{g3\_rastreador.py} es la generación 3 de la cueva. Ya no se usa,
+  porque desde el paso 7 su \cd{correr.py} importa \cd{g3\_MUNDO}.
+  \cd{git rm} borra el archivo y le avisa a git que el borrado hace parte
+  del próximo \emph{commit}. Si lo borraran con el explorador de archivos,
+  git lo vería como un cambio más y habría que agregarlo aparte. La
+  opción \cd{--ignore-unmatch} evita un error cuando uno de los dos
+  archivos no está. La carpeta \cd{voces/} se queda por ahora: tiene los
+  audios de la cueva y se reemplaza en la semana 4.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 10. La tabla de los cuatro niveles}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 semana2/tabla.py
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+  Los segundos dependen del computador. En el apéndice está cuánto tardó
+  cada mundo en el nuestro; en un portátil puede tardar el doble.
+\begin{lstlisting}[style=sale]
+Corriendo las tres generaciones en los cuatro niveles. Puede tardar hasta un minuto...
+nivel  generacion                   soluciones    pasos  tropiezos   deduce   poda
+1      Generación 1 · a ciegas               1       48         14        0      0
+1      Generación 2 · con hilo               1        7          7        0      0
+1      Generación 3 · sin nombre             1        7          7        0      0
+2      Generación 1 · a ciegas               1     1723        659        0      0
+2      Generación 2 · con hilo               1       19         37        0      0
+2      Generación 3 · sin nombre             1       19         37        0      0
+3      Generación 1 · a ciegas               1     4219       1591        0      0
+3      Generación 2 · con hilo               1       40         70        0      0
+3      Generación 3 · sin nombre             1       40         70        0      0
+4      Generación 1 · a ciegas               1    20370       7346        0      0
+4      Generación 2 · con hilo               1       96        224        0      0
+4      Generación 3 · sin nombre             1       96        224        0      0
+Guardada en equipo/tabla.txt (1 segundos).
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Esta es la tabla que va en el informe y la que mide todo el proyecto.
+  Corre las tres generaciones en los cuatro niveles sin dibujar nada y
+  cuenta. Hay tres cosas para leer en ella. La primera es que las tres
+  filas de cada nivel tienen el mismo número de soluciones; si alguna vez
+  no es así, una generación está mal. La segunda es la distancia entre la
+  generación 1 y la 2, que crece con el nivel. La tercera es que la
+  generación 3 es idéntica a la 2. Esa fila es el punto de partida de la
+  semana 3: cada regla que agreguen debe bajar los tropiezos de la
+  generación 3 sin cambiar sus soluciones. El programa además guarda la
+  tabla en \cd{equipo/tabla.txt}, y esa es la entrega de hoy.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 11. La película del nivel 2}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 equipo/correr.py
+\end{lstlisting}
+  Abran \cd{equipo/MUNDO\_sala\_nivel2.html} con doble clic y opriman
+  \textbf{Reproducir}. Después pausen, opriman \textbf{Al azar} y, por
+  turnos, cada integrante explica el evento: qué hizo el agente, qué línea
+  del paso 1 lo produjo y qué viene después.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Generación 1 · a ciegas      soluciones 1 | pasos 1723, tropiezos 659, deduce 0, poda 0
+Generación 2 · con hilo      soluciones 1 | pasos 19, tropiezos 37, deduce 0, poda 0
+Generación 3 · sin nombre    soluciones 1 | pasos 19, tropiezos 37, deduce 0, poda 0
+Pelicula lista: equipo/cofre_sala_nivel2.html (3 capitulos, 581 escenas distintas, 1137 kB). Abrala con doble clic.
+  Aviso: de 'Generación 1 · a ciegas' entran los primeros 1300 eventos de 4106.
+\end{lstlisting}
+  La película tiene tres capítulos. El tercero es igual al segundo, y así
+  debe ser por ahora.
+\end{ver}
+
+\begin{porque}
+  Sin número después de \cd{correr.py}, la película es del nivel que dice
+  \cd{equipo/guion.py}, que ahora es el 2. En el nivel 1 la película
+  dura segundos y no deja ver la diferencia entre las generaciones; en el
+  nivel 3 la generación 1 ocupa casi toda la película. El nivel 2 es el
+  punto medio. El \cd{Aviso} dice que del capítulo de la generación 1
+  solo entran los primeros 1300 eventos. Los contadores de la pared, en
+  cambio, sí muestran el total.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 12. La foto del árbol}
+
+\begin{haga}
+  Tomen una foto del árbol completo del nivel 1, dibujado a mano, y
+  guárdenla como \cd{equipo/arbol\_nivel1.jpg}. Si son varias hojas,
+  \cd{arbol\_nivel1\_a.jpg}, \cd{arbol\_nivel1\_b.jpg}, y así. Después:
+\begin{lstlisting}[style=orden]
+ls equipo
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+EQUIPO.md  arbol_nivel1.jpg  cofre_sala_nivel2.html  correr.py  g3_cofre.py
+guion.py  tabla.txt  voces
+\end{lstlisting}
+  Puede aparecer también \cd{\_\_pycache\_\_}; git no lo sube.
+\end{ver}
+
+\begin{porque}
+  El árbol a mano es la parte del proyecto que la sustentación pide sin
+  computador. Antes de tomar la foto, revisen dos números contra el
+  apéndice. Los nodos del árbol, sin contar el punto de arriba, deben ser
+  los pasos de la generación 2 en el nivel 1. Las equis deben ser sus
+  tropiezos. Si en un mismo punto hay muchas equis, basta escribir el
+  número. Tomen la foto de frente, con luz y sin sombras: si el profesor
+  no puede leerla, no cuenta.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 13. Subir el trabajo}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+git add equipo
+git status --short
+git commit -m "Semana 2: equipo corre MUNDO, tabla y arbol del nivel 1"
+git push
+\end{lstlisting}
+  Después, los demás integrantes hacen \cd{git pull} en sus computadores.
+\end{haga}
+
+\begin{ver}
+  El \cd{status} muestra lo que entra en el \emph{commit}. La letra de la
+  izquierda dice qué le pasó a cada archivo: \cd{A} nuevo, \cd{M}
+  modificado, \cd{D} borrado.
+\begin{lstlisting}[style=sale]
+A  equipo/arbol_nivel1.jpg
+A  equipo/cofre_sala_nivel2.html
+M  equipo/correr.py
+A  equipo/g3_cofre.py
+D  equipo/g3_rastreador.py
+M  equipo/guion.py
+A  equipo/tabla.txt
+\end{lstlisting}
+  El \emph{commit} responde así; el código de siete letras cambia:
+\begin{lstlisting}[style=sale]
+[main 22ea0bf] Semana 2: equipo apunta al cofre, tabla y arbol
+ 7 files changed, 819 insertions(+), 101 deletions(-)
+ create mode 100644 equipo/arbol_nivel1.jpg
+ create mode 100644 equipo/cofre_sala_nivel2.html
+ create mode 100644 equipo/g3_cofre.py
+ delete mode 100644 equipo/g3_rastreador.py
+ create mode 100644 equipo/tabla.txt
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Lo que no está en GitHub no cuenta para la entrega. El \cd{git status
+  --short} antes del \emph{commit} es la última revisión: si aparece algún
+  archivo fuera de \cd{equipo/}, no lo suban, porque chocará con el
+  siguiente \cd{pull} del curso. Escriban mensajes que digan qué hicieron.
+  En la sustentación se mira el historial para ver quién hizo qué.
+\end{porque}
+
+% ====================================================================
+\section*{Si algo sale mal}
+
+\begin{falla}{\cd{can't open file '.../semana2/leer.py': [Errno 2] No such file or directory}}
+  Falta el \cd{git pull --no-edit curso main} del paso 0, o están dentro de
+  una subcarpeta. Vuelvan a la carpeta principal con \cd{cd ..}.
+\end{falla}
+
+\begin{falla}{\cd{No existe equipo/correr.py. Hagan primero el paso 8 de la guia de la semana 1.}}
+  Eso mismo. La guía de la semana 1 de su mundo está en \cd{semana1/guias/}.
+\end{falla}
+
+\begin{falla}{\cd{equipo/correr.py no es el de la cueva y no apunta a MUNDO.}}
+  Alguien cambió \cd{correr.py} a mano antes del paso 7. Llamen al
+  profesor; no lo arreglen copiando otro archivo encima.
+\end{falla}
+
+\begin{falla}{\cd{ModuleNotFoundError: No module named 'g3\_rastreador'}}
+  Hicieron el paso 9 antes del 7: borraron la generación 3 de la cueva
+  cuando \cd{correr.py} todavía la usaba. Corran el paso 7 y vuelvan a
+  intentar.
+\end{falla}
+
+\begin{falla}{\cd{ModuleNotFoundError: No module named 'g3\_Cofre'}}
+  El nombre del archivo y el del \cd{import} no son iguales. Python
+  distingue mayúsculas: \cd{g3\_cofre} y \cd{g3\_Cofre} son dos nombres
+  distintos. El archivo debe llamarse como dice el \cd{import} de
+  \cd{correr.py}.
+\end{falla}
+
+\begin{falla}{\cd{fatal: pathspec 'equipo/cueva\_sala\_nivel3.html' did not match any files}}
+  Les faltó \cd{--ignore-unmatch} en el paso 9. Ese archivo nunca se
+  subió; no hay nada que borrar con git.
+\end{falla}
+
+\begin{falla}{\cd{La generacion debe ser g1 o g2.}}
+  En \cd{trazar.py}, el tercer dato es la generación y va en minúscula:
+  \cd{python3 semana2/trazar.py MUNDO 1 g1 20}.
+\end{falla}
+
+\begin{falla}{la pantalla se queda quieta con \cd{:} o \cd{(END)} abajo}
+  Git abrió la salida en un paginador. Se sale con la tecla \cd{q}. Para
+  que no pase, agreguen \cd{--no-pager} después de \cd{git}.
+\end{falla}
+
+% ====================================================================
+\section*{Límites de lo que hicieron hoy}
+
+\begin{itemize}
+  \item El árbol a mano y la traza son del nivel 1. En los niveles 3 y 4
+    los árboles tienen cientos o miles de nodos y solo se ven como
+    números.
+  \item Leer las dos generaciones no es lo mismo que haberlas escrito. La
+    prueba de que las entienden es el paso 3: predecir el evento que
+    sigue sin correr nada.
+  \item La generación 3 todavía no tiene ninguna regla. Que su fila sea
+    igual a la de la generación 2 es lo esperado, no un error.
+  \item La película no tiene narrador. Los audios que hay en
+    \cd{equipo/voces/} son de la cueva y no suenan, porque el guion está
+    vacío.
+  \item El conteo del paso 6 mide llamadas, no tiempo. Una llamada a
+    \cd{viola} puede ser barata en un mundo y cara en otro.
+\end{itemize}
+
+% ====================================================================
+\section*{Tarea para la próxima sesión}
+
+\begin{enumerate}
+  \item Terminen y suban la foto del árbol (paso 12) si no alcanzaron.
+  \item Cada integrante corre el paso 3 en su computador con tres números
+    distintos y anota en su bitácora de IA (\cd{equipo/ia\_NOMBRE.md})
+    una predicción que haya fallado y por qué falló. Si no usaron IA,
+    igual creen el archivo.
+  \item Busquen en la salida del paso 2 un \cd{tropieza} que una persona
+    habría evitado sin probar. Escriban, en una frase que empiece con
+    «Si» y tenga «entonces», la regla que lo habría evitado. Por ejemplo,
+    en la cueva: «Si en una casilla no hay brisa, entonces ninguna de sus
+    vecinas tiene pozo». Tráiganla escrita: es la primera regla de su
+    generación 3.
+  \item Lean la sección 6 de \cd{MANUAL\_PILOTO.md}, que cuenta cómo se
+    escribieron las reglas de la cueva.
+\end{enumerate}
+
+% ====================================================================
+\section*{Apéndice. Los números de cada mundo}
+
+Estos son los números que deben salirles. Las columnas de la izquierda
+son del nivel 1 (pasos 2 y 12); las de la derecha salen de la tabla del
+paso 10. «Nodos» son los pasos de la generación 2 y «Equis» sus tropiezos.
+Los segundos son los que tardó la tabla en nuestro computador.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+  \toprule
+  & \multicolumn{4}{c}{Nivel 1, generación 2} & \multicolumn{2}{c}{Nivel 3, pasos} & Tropiezos & \\
+  \cmidrule(lr){2-5}\cmidrule(lr){6-7}
+  Mundo & Eventos & Pila máx. & Nodos & Equis & G1 & G2 & G2 nivel 3 & Seg. \\
+  \midrule
+\cd{cofre} & 22 & 4 & 7 & 7 & 4219 & 40 & 70 & 0,8 \\
+\cd{fiesta} & 169 & 5 & 59 & 50 & 13\,699 & 887 & 1354 & 0,4 \\
+\cd{bodega} & 31 & 5 & 9 & 12 & 48\,947 & 212 & 335 & 12,2 \\
+\cd{vecindario} & 29 & 6 & 10 & 8 & 38\,464 & 361 & 335 & 20,7 \\
+\cd{archipielago} & 65 & 6 & 16 & 32 & 265\,719 & 67 & 134 & 3,9 \\
+\cd{hielo} & 27 & 5 & 9 & 8 & 334 & 19 & 13 & 0,0 \\
+\cd{candado} & 57 & 3 & 8 & 40 & 11\,110 & 67 & 603 & 0,2 \\
+\cd{campamento} & 51 & 4 & 11 & 28 & 27\,795 & 60 & 156 & 1,0 \\
+\cd{trasteo} & 154 & 3 & 13 & 127 & 568\,810 & 95 & 1136 & 12,8 \\
+\midrule
+\cd{apagon} & 182 & 4 & 39 & 103 & 230\,229 & 234 & 1406 & 11,3 \\
+\cd{puente} & 26 & 3 & 7 & 11 & 9448 & 231 & 866 & 70,1 \\
+\cd{mula} & 51 & 3 & 18 & 5 & 3193 & 67 & 99 & 0,1 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+La última columna de tropiezos es la cifra que su generación 3 debe bajar
+en la semana 3. En la mula cafetera la tabla del paso 10 muestra muchas soluciones en
+cada nivel, porque es un mundo de optimización: toda ruta válida cuenta.
+
+\end{document}

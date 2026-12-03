@@ -1,0 +1,755 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{spanish.ldf}
+  {\usepackage[spanish,es-noshorthands,es-tabla]{babel}}
+  {\usepackage[provide=*]{babel}\babelprovide[import=es, main]{spanish}}
+\usepackage{mathpazo}
+\linespread{1.06}
+\usepackage[margin=2.3cm,top=2.4cm,bottom=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[breakable,skins]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{psKey}{RGB}{0,80,160}
+\definecolor{psStr}{RGB}{160,60,0}
+\definecolor{resalte}{RGB}{180,0,60}
+\definecolor{confiable}{RGB}{0,120,60}
+\definecolor{noconfiable}{RGB}{200,110,0}
+\definecolor{humano}{RGB}{0,80,160}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{secnumdepth}{1}
+\titleformat{\section}{\Large\sffamily\bfseries\color{humano}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titleformat{\subsection}{\large\sffamily\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\textcolor{gray}{Guía de las semanas 4 y 5 · La película y la entrega}}
+\fancyhead[R]{\small\sffamily\textcolor{gray}{\leftmark}}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+
+\tcbset{enhanced, breakable, boxrule=0.6pt, arc=2pt, left=7pt, right=7pt, top=5pt, bottom=5pt,
+  fonttitle=\sffamily\bfseries\small, before skip=8pt, after skip=8pt}
+\newtcolorbox{idea}{unbreakable, colback=confiable!6, colframe=confiable!75!black, title={La idea en una frase}}
+\newtcolorbox{haga}{colback=humano!5, colframe=humano!75!black, title={Hágalo}}
+\newtcolorbox{ojo}{unbreakable, colback=resalte!5, colframe=resalte!80!black, title={Ojo}}
+\newtcolorbox{falla}[1]{unbreakable, colback=noconfiable!7, colframe=noconfiable!85!black, title={Si sale: #1}}
+
+\newtcolorbox{ver}{colback=black!3, colframe=black!55, title={Qué deben ver}}
+\newtcolorbox{porque}{unbreakable, colback=confiable!6, colframe=confiable!75!black, title={Por qué se hace así}}
+\newcommand{\cd}[1]{\texttt{\small #1}}
+\lstset{basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+  showstringspaces=false, breaklines=true,
+  keywordstyle=\color{psKey}\bfseries, commentstyle=\color{gray}\itshape,
+  stringstyle=\color{psStr},
+  backgroundcolor=\color{black!4}, frame=leftline, rulecolor=\color{psKey!40},
+  framesep=6pt, xleftmargin=8pt, aboveskip=0.5em, belowskip=0.5em,
+  literate={¡}{{\textexclamdown{}}}1 {·}{{\textperiodcentered{}}}1 {¿}{{\textquestiondown{}}}1 {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ñ}{{\~N}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ñ}{{\~n}}1 {ó}{{\'o}}1 {ú}{{\'u}}1}
+
+\usepackage{graphicx}
+\lstdefinestyle{sale}{basicstyle=\ttfamily\scriptsize, backgroundcolor=\color{white}, frame=none, xleftmargin=0pt, language={}, breaklines=true}
+\lstdefinestyle{orden}{language={}, basicstyle=\ttfamily\small, breaklines=true}
+\newtcolorbox{nota}[1]{unbreakable, colback=noconfiable!7, colframe=noconfiable!85!black, title={#1}}
+
+\begin{document}
+\sloppy
+
+\begin{center}
+  {\LARGE\sffamily\bfseries\color{humano} Guía de las semanas 4 y 5}\\[0.4em]
+  {\large La película y la entrega final (para hacer en casa)}\\[0.6em]
+  {\sffamily\small\color{gray} Proyecto final de Introducción a las Ciencias de la Computación\\
+  Prof.\ Carlos Manuel Orrego Franco · UNAL Manizales}
+\end{center}
+
+\begin{idea}
+  Esta guía se hace en casa, en equipo. Al terminarla, su película tiene
+  narrador con voz, el informe está completo, cada integrante tiene su
+  bitácora de IA, y un programa revisa la entrega y responde «bien» en
+  todo lo que puede revisar. Lo último es ensayar la exposición, que
+  tiene sus propias instrucciones en \cd{semana4/Instrucciones\_Exposicion.pdf}.
+\end{idea}
+
+\textbf{Antes de empezar.} Esta guía supone que terminaron la semana 3: su
+generación 3 tiene al menos dos reglas verdaderas, la tabla cumple las
+tres comprobaciones y la película del nivel 2 muestra podas. Si no es así,
+terminen primero \cd{semana3/Guia\_Semana3.pdf}. El guion depende de los
+números de evento de la generación 3, así que si después cambian una
+regla tendrán que revisar el guion otra vez.
+
+\textbf{El ejemplo.} Las cajas grises muestran la cueva, con las dos reglas
+de la semana 3. Los números de su mundo serán otros.
+
+\textbf{Cómo repartirse.} La parte A (pasos 0 a 9) es la película, y la
+parte B (pasos 10 a 14) es la entrega. Dos personas pueden escribir el
+guion mientras otras dos avanzan el informe. Lo que no conviene es que dos
+personas cambien el mismo archivo a la vez: el \cd{guion.py} lo escribe
+una, y el \cd{INFORME.md}, otra.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  Paso & Qué hacen & Archivo \\
+  \midrule
+  0 & Ponerse al día & \\
+  1 & Elegir el nivel y ver los momentos de la película & \cd{semana4/momentos.py} \\
+  2 & Ver la generación 3 evento por evento & \cd{semana2/trazar.py} \\
+  3 & Quitar las voces de la cueva & \cd{git rm} \\
+  4 & Escribir el guion & \cd{equipo/guion.py} \\
+  5 & Revisar en qué momento suena cada frase & \cd{semana4/revisar\_guion.py} \\
+  6 & Sacar la lista de frases & \cd{equipo/correr.py guion} \\
+  7 & Grabar o generar las voces & \cd{equipo/voces/} \\
+  8 & Revisar que cada frase tenga su audio & \cd{semana4/revisar\_guion.py} \\
+  9 & La película final & \cd{equipo/correr.py} \\
+  10 & Terminar el informe & \cd{equipo/INFORME.md} \\
+  11 & Las bitácoras de IA & \cd{equipo/ia\_NOMBRE.md} \\
+  12 & Revisar la entrega con el computador & \cd{semana4/revisar\_entrega.py} \\
+  13 & Subir & \\
+  14 & Ensayar la exposición & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% ====================================================================
+\section*{Parte A. La película}
+
+\section*{Paso 0. Ponerse al día}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+git pull
+git pull --no-edit curso main
+ls semana4
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Guia_Semanas4y5.pdf  Instrucciones_Exposicion.pdf  comun.py  fuente  momentos.py
+peliculas.py  revisar_entrega.py  revisar_guion.py
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  En casa cada uno trabaja en su computador, así que el \cd{pull} al
+  empezar y el \cd{push} al terminar importan más que en clase. Si alguien
+  sube un cambio a \cd{guion.py} mientras otro lo está editando, el
+  segundo \cd{push} será rechazado: la entrada 19 de
+  \cd{PRIMEROS\_AUXILIOS\_GIT.md} dice qué hacer.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 1. Elegir el nivel y ver los momentos de la película}
+
+\begin{haga}
+  El nivel de la película es el que dice \cd{NIVEL} en
+  \cd{equipo/guion.py}; desde la semana 2 es el 2. Corran:
+\begin{lstlisting}[style=orden]
+python3 semana4/momentos.py MUNDO
+\end{lstlisting}
+  Si quieren el nivel 3, cambien \cd{NIVEL = 2} por \cd{NIVEL = 3},
+  guarden y corran otra vez.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Pelicula de cueva, nivel 2 (el que dice equipo/guion.py).
+
+Capitulo 1, Generacion 1: 375 eventos
+       0  comienza el capitulo
+       1  primer avanza    paso a la fila 6, columna 2
+      10  pila maxima (10)
+      11  primer tropieza  cayó en un pozo
+      12  primer retrocede 
+     274  primer SOLUCION  Pixie llegó al cofre en 10 pasos
+     375  ultimo evento
+
+Capitulo 2, Generacion 2: 64 eventos
+       0  comienza el capitulo
+       1  primer avanza    paso a la fila 6, columna 2
+       2  primer tropieza  cayó en un pozo
+      13  primer retrocede 
+      43  pila maxima (10)
+      44  primer SOLUCION  Pixie llegó al cofre en 10 pasos
+      64  ultimo evento
+
+Capitulo 3, Generacion 3: 45 eventos
+       0  comienza el capitulo
+       1  primer avanza    paso a la fila 6, columna 2
+       2  primer tropieza  cayó en un pozo
+      10  primer poda      Regla 1: por ahí no alcanza el aceite.
+      11  primer retrocede 
+      29  pila maxima (10)
+      30  primer SOLUCION  Pixie llegó al cofre en 10 pasos
+      45  ultimo evento
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  El programa corre las tres generaciones igual que la película y, en
+  cada capítulo, muestra el número de evento de la primera vez que pasa
+  cada cosa. Esos números son los que van en el guion. Sirve también para
+  elegir el nivel. En la cueva, el nivel 2 da capítulos de 375, 64 y 45
+  eventos: la generación 1 se ve larga y torpe, y la 3 corta. Esa
+  diferencia es la historia. Si en su mundo el nivel 3 hace que la
+  generación 1 tenga más de 1300 eventos, la película solo muestra los
+  primeros 1300 y el programa lo avisa; prefieran un nivel donde el
+  capítulo 3 llegue a la solución.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 2. Ver la generación 3 evento por evento}
+
+\begin{haga}
+  Desde esta semana, \cd{trazar.py} también muestra su generación 3.
+\begin{lstlisting}[style=orden]
+python3 semana2/trazar.py MUNDO 2 g3
+\end{lstlisting}
+  Cambien el 2 por el nivel de su película.
+\end{haga}
+
+\begin{ver}
+  Las primeras filas en la cueva:
+\begin{lstlisting}[style=sale]
+G3 sobre cueva, nivel 2.  La sangria es la pila. A la derecha, la linea de g3_cueva.py.
+
+   1  avanza paso a la fila 6, columna 2                                 linea 63
+   2  |  tropieza cayó en un pozo                                        linea 67
+   3  |  avanza paso a la fila 6, columna 3                              linea 63
+   4  |  |  avanza paso a la fila 5, columna 3                           linea 63
+   5  |  |  |  avanza paso a la fila 4, columna 3                        linea 63
+   6  |  |  |  |  avanza paso a la fila 3, columna 3                     linea 63
+   7  |  |  |  |  |  avanza paso a la fila 2, columna 3                  linea 63
+   8  |  |  |  |  |  |  avanza paso a la fila 2, columna 4               linea 63
+   9  |  |  |  |  |  |  |  avanza paso a la fila 2, columna 5            linea 63
+  10  |  |  |  |  |  |  |  |  poda Regla 1: por ahí no alcanza el aceite linea 58
+  11  |  |  |  |  |  |  |  retrocede                                     linea 65
+  12  |  |  |  |  |  |  |  poda Regla 1: por ahí no alcanza el aceite.   linea 58
+... (se detuvo en el evento 12)
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  \cd{momentos.py} da la primera vez de cada cosa; aquí ven todas. Busquen
+  los eventos que vale la pena explicar: una poda que ahorra una rama
+  larga, un retroceso después de muchos pasos, el último tropiezo antes de
+  la solución. Los números de la izquierda son los mismos que muestra la
+  película al pausar.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 3. Quitar las voces de la cueva}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+git rm -r -q equipo/voces
+git status --short
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+  Una línea \cd{D} por cada audio de la cueva. Las primeras:
+\begin{lstlisting}[style=sale]
+D  equipo/voces/g1_e000.mp3
+D  equipo/voces/g1_e013.mp3
+D  equipo/voces/g2_e000.mp3
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  La carpeta \cd{voces/} todavía tiene los diez audios del narrador de la
+  cueva. La película busca cada audio por su nombre: \cd{g1\_e000.mp3} es
+  la frase del capítulo 1, evento 0. Si su guion tiene una frase en ese
+  mismo momento y no le graban audio, sonaría la voz de la cueva. Por eso
+  se borran ahora, con \cd{git rm} para que el borrado entre en el
+  próximo \emph{commit}. El paso 6 vuelve a crear la carpeta.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 4. Escribir el guion}
+
+\begin{haga}
+  Una persona abre \cd{equipo/guion.py} y escribe entre 8 y 12 líneas.
+  Cada línea es \cd{(capítulo, evento, frase)}, con los números de los
+  pasos 1 y 2. El evento 0 es el comienzo del capítulo. Usen al menos una
+  línea por capítulo y al menos una sobre una poda.
+\end{haga}
+
+\begin{ver}
+  El guion de ejemplo de la cueva, en el nivel 2:
+\begin{lstlisting}[style=sale]
+# guion.py  ---  lo que dice el narrador de la pelicula
+#
+# Cada linea es (capitulo, evento, texto). El evento es el numero que muestra la
+# pelicula al pausar; el evento 0 es el comienzo del capitulo.
+NIVEL = 2
+GUION = [
+    (1, 0, "Pixie, vas a ciegas: caminas hasta que no puedes más y solo entonces preguntas si sigues vivo."),
+    (1, 11, "Diez pasos, y cuando por fin preguntas, resulta que caíste en el segundo. Todo lo demás lo caminaste en el fondo del pozo."),
+    (1, 274, "Llegaste al cofre en el evento 274. La segunda generación va a llegar mucho antes."),
+    (2, 0, "Segunda generación. Ahora preguntas después de cada paso, y si algo falla te devuelves por el hilo."),
+    (2, 2, "El mismo pozo. Pero esta vez lo supiste al primer paso y no seguiste caminando."),
+    (2, 11, "Se te apagó el farol antes de llegar. Te devuelves y pruebas otra vuelta."),
+    (3, 0, "Tercera generación. Antes de cada paso cuentas el aceite, y si no alcanza, ni lo intentas."),
+    (3, 10, "Eso es una poda, Pixie. Desde ahí el cofre queda más lejos que el aceite que te queda, así que ni das el paso."),
+    (3, 30, "El cofre, en el evento treinta en lugar del cuarenta y cuatro. Y sigues buscando, por si hay otro camino."),
+]
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  El narrador le habla al agente de tú, como un entrenador: burlón cuando
+  se equivoca, pero de su lado. Ese tono viene de los videos de AI
+  Warehouse, que son el referente del proyecto. La regla que más importa
+  es que cada frase explique un porqué. «Pixie avanza a la fila 3» cuenta
+  lo que ya se ve. «Desde ahí el cofre queda más lejos que el aceite que
+  te queda» explica lo que no se ve, y es lo que muestra que el equipo
+  entiende su agente. Cada frase detiene la película mientras suena, así
+  que más de 30 palabras se sienten largas. Cuiden las comas: cada línea
+  termina en coma, también la última.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 5. Revisar en qué momento suena cada frase}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 semana4/revisar_guion.py MUNDO
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+  Las dos primeras frases y el final:
+\begin{lstlisting}[style=sale]
+Guion de cueva, nivel 2: 9 lineas.
+
+  capitulo 1, evento 0: comienza el capitulo
+  narrador: Pixie, vas a ciegas: caminas hasta que no puedes más y solo entonces preguntas si sigues vivo.
+  audio:    FALTA (g1_e000.mp3)
+
+  capitulo 1, evento 11: tropieza cayó en un pozo
+  narrador: Diez pasos, y cuando por fin preguntas, resulta que caíste en el segundo. Todo lo demás lo caminaste en el fondo del pozo.
+  audio:    FALTA (g1_e011.mp3)
+
+  ...
+
+0 de 9 lineas tienen audio.
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Para cada frase, el programa muestra qué pasa en la película en ese
+  evento. Así se nota enseguida si una frase habla de un pozo y en ese
+  momento el agente está podando. Todavía no hay audios, por eso dice
+  \cd{FALTA} en todas. Si una frase nombra un evento que no existe, el
+  programa avisa con una línea que empieza por \cd{OJO}.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 6. Sacar la lista de frases}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 equipo/correr.py guion
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Guion escrito en .../equipo/voces/guion.txt
+Guion del narrador. Guarden cada audio en esta carpeta con el nombre indicado (.mp3).
+
+g1_e000.mp3
+    Pixie, vas a ciegas: caminas hasta que no puedes más y solo entonces preguntas si sigues vivo.
+
+g1_e011.mp3
+    Diez pasos, y cuando por fin preguntas, resulta que caíste en el segundo. Todo lo demás lo caminaste en el fondo del pozo.
+
+g1_e274.mp3
+    Llegaste al cofre en el evento 274. La segunda generación va a llegar mucho antes.
+
+g2_e000.mp3
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  \cd{guion.txt} es la lista de trabajo para las voces: cada frase con el
+  nombre exacto que debe llevar su audio. \cd{g3\_e010} quiere decir
+  capítulo 3, evento 10. Si el nombre no coincide en una sola letra, la
+  película no encuentra el audio.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 7. Grabar o generar las voces}
+
+\begin{haga}
+  Escojan una de dos maneras. Las dos valen lo mismo.
+
+  \textbf{Con ElevenLabs.} En la página, \emph{Text to Speech}: elijan una
+  voz, peguen una frase, generen y descarguen el MP3. Antes de generar las
+  diez, generen una sola frase con tres voces y elijan oyendo. Guarden
+  cada archivo en \cd{equipo/voces/} con el nombre que dice
+  \cd{guion.txt}. La sección 9 de \cd{MANUAL\_PILOTO.md} cuenta cómo lo
+  hicimos con la cueva.
+
+  \textbf{Con su propia voz.} Graben cada frase con el celular o el
+  computador (Notas de voz o QuickTime en Mac, Grabadora de sonido en
+  Windows). Sirven archivos \cd{.mp3}, \cd{.m4a}, \cd{.wav} y \cd{.ogg}.
+  Guarden cada uno con el nombre de \cd{guion.txt}, cambiando solo la
+  extensión si hace falta: \cd{g1\_e000.m4a}.
+
+  Al terminar:
+\begin{lstlisting}[style=orden]
+ls equipo/voces
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+g1_e000.mp3
+g1_e011.mp3
+g1_e274.mp3
+g2_e000.mp3
+g2_e002.mp3
+g2_e011.mp3
+g3_e000.mp3
+g3_e010.mp3
+g3_e030.mp3
+guion.txt
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  La voz cambia mucho la película, pero no tiene que ser perfecta. Lo que
+  se califica es que la frase explique bien lo que pasa. En Windows,
+  activen la casilla \emph{Extensiones de nombre de archivo} del
+  Explorador: si no, un archivo que ven como \cd{g1\_e000.mp3} puede
+  llamarse en realidad \cd{g1\_e000.mp3.mp3}, y la película no lo
+  encuentra.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 8. Revisar que cada frase tenga su audio}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 semana4/revisar_guion.py MUNDO
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Guion de cueva, nivel 2: 9 lineas.
+
+  capitulo 1, evento 0: comienza el capitulo
+  narrador: Pixie, vas a ciegas: caminas hasta que no puedes más y solo entonces preguntas si sigues vivo.
+  audio:    g1_e000.mp3
+
+  capitulo 1, evento 11: tropieza cayó en un pozo
+  narrador: Diez pasos, y cuando por fin preguntas, resulta que caíste en el segundo. Todo lo demás lo caminaste en el fondo del pozo.
+  audio:    g1_e011.mp3
+
+  ...
+
+9 de 9 lineas tienen audio.
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  Es la misma revisión del paso 5, ahora con los audios. La última línea
+  debe decir que todas las frases tienen audio. Si falta uno, el programa
+  dice qué nombre buscó.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 9. La película final}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 equipo/correr.py
+\end{lstlisting}
+  Descarguen o abran \cd{equipo/MUNDO\_sala\_nivel2.html} con doble clic
+  en Chrome o Firefox y véanla completa, con sonido.
+\end{haga}
+
+\begin{ver}
+\begin{lstlisting}[style=sale]
+Generación 1 · a ciegas      soluciones 1 | pasos 157, tropiezos 60, deduce 0, poda 0
+Generación 2 · con hilo      soluciones 1 | pasos 24, tropiezos 15, deduce 0, poda 0
+Generación 3 · la que cuenta soluciones 1 | pasos 16, tropiezos 2, deduce 0, poda 10
+Pelicula lista: equipo/cueva_sala_nivel2.html (3 capitulos, 158 escenas distintas, 766 kB). Abrala con doble clic.
+  Narrador: 9 lineas, 9 con voz.
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  La línea del narrador dice cuántas frases encontraron su audio. Los
+  audios quedan dentro del archivo \cd{.html}, así que la película suena
+  sola, sin la carpeta \cd{voces/}. Esta película es la que se proyecta en
+  la exposición. Si quieren además un video, el botón \textbf{Grabar
+  video} la reproduce desde la portada y descarga un \cd{.webm}; pruébenlo
+  con tiempo, porque graba en tiempo real.
+\end{porque}
+
+% ====================================================================
+\section*{Parte B. La entrega}
+
+\section*{Paso 10. Terminar el informe}
+
+\begin{haga}
+  Completen \cd{equipo/INFORME.md}, que creó la semana 3. Son cinco
+  secciones y no más de cuatro páginas.
+  \begin{enumerate}
+    \item \textbf{El mundo.} Qué es un estado, qué es una decisión y qué
+      reglas tiene, con un ejemplo concreto de su nivel 1.
+    \item \textbf{El árbol a mano.} La foto, y los nodos y equis contados
+      frente a los pasos y tropiezos de la generación 2.
+    \item \textbf{Las reglas.} Cada una como implicación, con el argumento
+      de por qué es verdadera y lo que mostró \cd{probar\_regla.py}.
+    \item \textbf{La tabla.} La de \cd{equipo/tabla.txt}, y en tres o cuatro
+      frases lo que muestran los números.
+    \item \textbf{Lo que salió mal.} Un error real del equipo, cómo lo
+      notaron y cómo lo arreglaron.
+  \end{enumerate}
+\end{haga}
+
+\begin{ver}
+  En GitHub, el archivo se ve con títulos, negrillas y la foto del árbol.
+  Ábranlo en la página del repositorio del equipo para comprobarlo.
+\end{ver}
+
+\begin{porque}
+  El informe es donde se califica el razonamiento, y lo que escriban es lo
+  que se les puede preguntar en la exposición. La sección 5 tiene que ser
+  verdadera: un error inventado se nota en cuanto alguien pregunta por los
+  detalles.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 11. Las bitácoras de IA}
+
+\begin{haga}
+  Cada integrante crea \cd{equipo/ia\_NOMBRE.md} (por ejemplo
+  \cd{equipo/ia\_mariana.md}) con una tabla de tres columnas y al menos
+  cinco filas:
+\begin{lstlisting}[style=sale]
+| Qué le pedí | Qué me respondió | Cómo comprobé que era correcto |
+|---|---|---|
+| Que me explicara por qué la línea 25 de g2 va después de la llamada | Que es la vuelta del hilo... | Lo vi en trazar.py: cada retrocede sale después del subárbol |
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+  En GitHub cada bitácora se ve como una tabla.
+\end{ver}
+
+\begin{porque}
+  Usar IA está permitido en todo el proyecto. Lo que se pide es la tercera
+  columna: cómo supieron que la respuesta era correcta. En el proyecto
+  casi siempre hay una manera de comprobarlo corriendo algo: la tabla, el
+  probador de reglas, la traza. Si no usaron IA, la bitácora dice eso en
+  una línea, y igual debe existir.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 12. Revisar la entrega con el computador}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+python3 semana4/revisar_entrega.py MUNDO
+\end{lstlisting}
+  Arreglen cada \cd{FALTA} y corran otra vez, hasta que no quede ninguno.
+\end{haga}
+
+\begin{ver}
+  Así salió en la cueva la primera vez, antes de subir el árbol, las
+  bitácoras y la tabla nueva:
+\begin{lstlisting}[style=sale]
+Revision de la entrega de cueva
+
+  bien   Esta equipo/correr.py
+  bien   Esta equipo/g3_cueva.py
+  bien   Esta equipo/guion.py
+  bien   Esta equipo/tabla.txt
+  bien   Esta equipo/INFORME.md
+  bien   Las tres generaciones hallan lo mismo en los 4 niveles
+  bien   En el nivel 3 la generacion 3 tropieza menos que la 2 (3 contra 62)
+  bien   La generacion 3 deduce o poda (30 veces en total)
+  bien   El guion tiene 9 lineas
+  bien   Todas las lineas del guion tienen audio
+  bien   Esta la pelicula del nivel 2
+  bien   La pelicula es posterior al guion, las voces y la generacion 3
+  bien   Todo lo guardado esta subido
+  bien   No hay cambios fuera de equipo/
+  FALTA  Falta equipo/EQUIPO.md
+  FALTA  Falta la foto del arbol: equipo/arbol_nivel1.jpg
+  FALTA  Hay 0 bitacoras de IA; debe haber una por integrante (equipo/ia_NOMBRE.md)
+  FALTA  equipo/tabla.txt no coincide con la tabla de hoy: corran python3 semana2/tabla.py
+  FALTA  Hay cambios sin commit:
+       M equipo/cueva_sala_nivel2.html
+       M equipo/guion.py
+      D  equipo/voces/g1_e000.mp3
+      D  equipo/voces/g1_e013.mp3
+      D  equipo/voces/g2_e000.mp3
+      D  equipo/voces/g2_e006.mp3
+      D  equipo/voces/g2_e014.mp3
+      D  equipo/voces/g3_e000.mp3
+
+Esto no lo revisa el computador; revisenlo ustedes:
+  - cada regla esta escrita como implicacion y su argumento en el informe es correcto;
+  - cada frase del narrador explica un porque, en segunda persona;
+  - la pelicula suena al abrirla con doble clic;
+  - cualquiera del equipo puede explicar un evento al azar.
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  El programa revisa todo lo que se puede revisar sin leer. Comprueba que
+  estén los archivos y que la tabla cumpla las tres comprobaciones del
+  enunciado. Comprueba que cada frase tenga audio y que la película sea
+  posterior al último cambio del guion o de las reglas. Y comprueba que
+  todo esté subido. La tabla de la cueva aparece desactualizada porque le
+  cambiamos el nombre a la generación 3 después de guardarla; se arregla
+  con \cd{python3 semana2/tabla.py}. Lo que el programa no puede revisar
+  lo dice al final, y eso lo revisan ustedes.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 13. Subir}
+
+\begin{haga}
+\begin{lstlisting}[style=orden]
+git add equipo
+git status --short
+git commit -m "Semana 4: guion, voces, pelicula final e informe"
+git push
+python3 semana4/revisar_entrega.py MUNDO
+\end{lstlisting}
+\end{haga}
+
+\begin{ver}
+  El \cd{status} muestra muchas líneas de \cd{voces/}: \cd{D} para las de
+  la cueva, \cd{A} para las nuevas y \cd{M} para las que se llaman igual.
+  Después del \cd{push}, la revisión debe decir \cd{bien} en todo:
+\begin{lstlisting}[style=sale]
+Revision de la entrega de cueva
+
+  bien   Esta equipo/correr.py
+  bien   Esta equipo/g3_cueva.py
+  bien   Esta equipo/guion.py
+  bien   Esta equipo/tabla.txt
+  bien   Esta equipo/INFORME.md
+  bien   Esta equipo/EQUIPO.md
+  bien   Esta la foto del arbol (1 archivo(s))
+  bien   Hay 2 bitacoras de IA
+  bien   Las tres generaciones hallan lo mismo en los 4 niveles
+  bien   En el nivel 3 la generacion 3 tropieza menos que la 2 (3 contra 62)
+  bien   La generacion 3 deduce o poda (30 veces en total)
+  bien   equipo/tabla.txt esta al dia
+  bien   El guion tiene 9 lineas
+  bien   Todas las lineas del guion tienen audio
+  bien   Esta la pelicula del nivel 2
+  bien   La pelicula es posterior al guion, las voces y la generacion 3
+  bien   No hay cambios sin guardar
+  bien   Todo lo guardado esta subido
+  bien   No hay cambios fuera de equipo/
+
+Esto no lo revisa el computador; revisenlo ustedes:
+  - cada regla esta escrita como implicacion y su argumento en el informe es correcto;
+  - cada frase del narrador explica un porque, en segunda persona;
+  - la pelicula suena al abrirla con doble clic;
+  - cualquiera del equipo puede explicar un evento al azar.
+\end{lstlisting}
+\end{ver}
+
+\begin{porque}
+  La entrega final es lo que esté en \cd{main} del repositorio del equipo
+  a la hora del corte. Si trabajan con ramas, hagan el \emph{merge} antes.
+  La última revisión, después del \cd{push}, es la que confirma que lo que
+  está en GitHub es lo mismo que tienen en su computador.
+\end{porque}
+
+% ====================================================================
+\section*{Paso 14. Ensayar la exposición}
+
+\begin{haga}
+  Lean \cd{semana4/Instrucciones\_Exposicion.pdf} y hagan un ensayo
+  completo con cronómetro, en el computador que van a llevar. Incluyan
+  la ronda de \textbf{Al azar}: una persona del equipo oprime el botón y
+  otra, que no sabe qué evento va a salir, lo explica.
+\end{haga}
+
+\begin{ver}
+  Un ensayo que termina en menos de 20 minutos, con la película sonando
+  desde el archivo descargado, sin internet.
+\end{ver}
+
+\begin{porque}
+  En la exposición no hay tiempo para arreglar nada. El ensayo en el
+  mismo computador descubre lo que falla: el sonido, el proyector, una
+  película vieja, alguien que no sabe explicar las podas.
+\end{porque}
+
+% ====================================================================
+\section*{Si algo sale mal}
+
+\begin{falla}{\cd{ValueError: El guion nombra el evento 400 del capitulo 1, que solo muestra 375 eventos.}}
+  Una línea del guion nombra un evento que no existe en ese nivel. Pasa
+  cuando cambian el nivel o una regla después de escribir el guion.
+  \cd{revisar\_guion.py} lo avisa antes con una línea \cd{OJO}.
+\end{falla}
+
+\begin{falla}{\cd{TypeError: 'tuple' object is not callable}}
+  Falta una coma al final de una línea del guion. Python señala la línea
+  de abajo; la coma que falta está al final de la de arriba.
+\end{falla}
+
+\begin{falla}{\cd{Narrador: 9 lineas, 8 con voz.}}
+  A un audio le falta o le sobra algo en el nombre: \cd{g2\_e11.mp3} en
+  vez de \cd{g2\_e011.mp3}, o una extensión doble. \cd{revisar\_guion.py}
+  dice cuál.
+\end{falla}
+
+\begin{falla}{suena la voz de la cueva}
+  Faltó el paso 3. Háganlo y vuelvan a correr el paso 9.
+\end{falla}
+
+\begin{falla}{la película no suena}
+  Descárguenla y ábranla con doble clic en Chrome o Firefox. En la vista
+  previa de otros programas puede quedar muda. Revisen también el volumen
+  del computador y la salida de audio del proyector.
+\end{falla}
+
+\begin{falla}{el narrador habla en el momento equivocado}
+  Cambiaron el nivel o las reglas después de escribir el guion, y los
+  números de evento cambiaron. Corran \cd{momentos.py} y
+  \cd{revisar\_guion.py} y ajusten los números.
+\end{falla}
+
+% ====================================================================
+\section*{Límites}
+
+\begin{itemize}
+  \item \cd{revisar\_entrega.py} no lee. No sabe si una regla es verdadera
+    por la razón que dicen, ni si el narrador explica algo o solo describe.
+  \item Las voces de la cueva de esta guía son audios de prueba en silencio,
+    porque aquí solo había que comprobar los nombres y la cuenta. La
+    película de \cd{ejemplo\_cueva/} sí tiene las voces de verdad.
+  \item El botón \textbf{Grabar video} no lo probamos de punta a punta. La
+    entrega es la película \cd{.html}; el video es opcional.
+\end{itemize}
+
+\end{document}
