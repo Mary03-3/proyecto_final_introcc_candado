@@ -21,9 +21,18 @@ def regla_1(mundo, caso, estado, decision):
                 return True
     return False
 
+def regla_2(mundo, caso, estado, decision):
+    """Regla 2: Digitos repetidos. """
+    digito = decision[1]
+    if digito in estado["clave"]:
+        return True
+    return False
 
-REGLAS = [regla_1]          # las reglas que usa el agente; para apagar una, quitenla de esta lista
+def regla_3(mundo, caso, estado, decision):
+    """Regla 3: Tropiezos amarillos"""
+    pass
 
+REGLAS = [regla_1, regla_2]          # las reglas que usa el agente; para apagar una, quitenla de esta lista
 
 def descartada(mundo, caso, estado, decision):
     """El texto de la primera regla que descarta la decision, o "" si ninguna la descarta."""
