@@ -32,8 +32,7 @@ Las combinaciones que no encienden ninguna luz nos indican que ninguno de sus di
 Por qué es verdadera:
 La solución nunca repite digitos.
 
-
-**Hipótesis común a las reglas 3a y 3b.** Supongamos que la combinación actual
+**Hipótesis común a las reglas 3 y 4.** Supongamos que la combinación actual
 (con la decisión ya tomada) se puede completar hasta una clave que cumple todas
 las pistas. Entonces, para cada intento, esa clave produce exactamente las luces
 verdes y amarillas que el intento indica. Cada regla muestra que, bajo esa
