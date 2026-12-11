@@ -32,18 +32,65 @@ Las combinaciones que no encienden ninguna luz nos indican que ninguno de sus di
 Por qué es verdadera:
 La solución nunca repite digitos.
 
-**Regla 3.** Si a una combinacion le sobran luces respecto a la comparacion de un intento con la clave, o le faltan mas lucesde las que las ruedas o digitos disponibles pueden dar, entonces se decarta
+
+**Hipótesis común a las reglas 3a y 3b.** Supongamos que la combinación actual
+(con la decisión ya tomada) se puede completar hasta una clave que cumple todas
+las pistas. Entonces, para cada intento, esa clave produce exactamente las luces
+verdes y amarillas que el intento indica. Cada regla muestra que, bajo esa
+hipótesis, ocurriría algo imposible; por tanto la hipótesis es falsa y la rama
+se puede descartar.
+
+**Hecho previo: cada luz la produce una rueda.** Como la clave no repite dígitos,
+cada rueda de la clave se compara por separado con el intento y produce a lo sumo
+una luz: verde si su dígito coincide con el del intento en esa misma rueda,
+amarilla si su dígito está en el intento pero en otra rueda, y ninguna si no
+está. La luz de una rueda depende solo de su propio dígito, no de las demás
+ruedas.
+
+---
+
+**Regla 3.** Si a un intento ya le sobran luces verdes o amarillas, entonces se descarta.
 
 Por qué es verdadera:
-Supongamos que la combinación actual (con la decisión ya tomada) se puede completar hasta una clave que cumple todas las pistas. Para cada pista, esa clave tendría exactamente las luces verdes y amarillas que la pista indica. Veamos qué debe cumplirse entonces:
+Las luces de las ruedas ya puestas no cambian cuando se ponen las demás
+(hecho previo). Las ruedas que faltan solo pueden añadir luces, nunca quitarlas.
+Si las ruedas ya puestas aportan más verdes (o más amarillas) de las que exige
+el intento, la clave completa tendrá al menos esa cantidad, y no coincidirá con
+las luces del intento. Contradice la hipótesis.
 
-1. Las luces que aportan las ruedas ya puestas no cambian al poner las demás, porque cada rueda se compara por separado con el intento. Por tanto, si la combinación actual ya tiene más luces verdes o amarillas de las que exige la pista, ninguna clave que la extienda puede cumplir esa pista.
+---
 
-2. Las luces que faltan deben aportarlas las ruedas libres. Cada rueda aporta como máximo una luz, así que no pueden faltar más luces que ruedas libres. Además, como la clave no repite dígitos, cada dígito aporta una sola luz, y solo pueden hacerlo los dígitos del intento que aún no están en la clave y que no pertenecen a un intento sin luces (esos no están en la clave como mencionamos en la regla 1). Por tanto, no pueden faltar más luces que dígitos disponibles.
+**Regla 4.** Si a un intento le faltan más luces de las que caben en las ruedas
+libres y los dígitos disponibles, entonces se descarta.
 
-3. Un verde en la rueda libre j exige poner allí el dígito intento[j], lo cual solo es posible si ese dígito está disponible. Si faltan más verdes que ruedas libres con esa condición, no hay forma de encenderlos.
+Por qué es verdadera:
+Bajo la hipótesis, las luces que le faltan al intento (verdes y amarillas) las
+deben producir las ruedas libres, y cada una la produce una rueda (hecho previo).
+Veamos tres límites:
 
-Si alguna de estas condiciones se incumple, ninguna continuación puede cumplir la pista, y por tanto no existe una solución por esa rama. Como solo se descarta cuando es imposible completar la clave, la regla no elimina soluciones válidas.
+1. **Ruedas libres.** Cada rueda libre produce a lo sumo una luz, así que no
+   pueden faltar más luces que ruedas libres.
+
+2. **Dígitos disponibles.** Una luz solo la produce un dígito de la clave que
+   esté en el intento. Ese dígito no puede estar ya en la clave (no se repite)
+   ni pertenecer a un intento sin luces, porque un intento sin luces no comparte
+   ningún dígito con la clave. Como cada dígito produce a lo sumo una luz, no
+   pueden faltar más luces que dígitos disponibles del intento.
+
+3. **Verdes por posición.** Un verde en la rueda libre j exige poner allí
+   exactamente el dígito intento[j], y eso solo es posible si ese dígito está
+   disponible (condición del punto 2). Entonces los verdes que aún pueden
+   encenderse son, como máximo, las ruedas libres j cuyo intento[j] está
+   disponible. No pueden faltar más verdes que esa cantidad.
+
+Si falta más de lo que permite cualquiera de los tres límites, ninguna
+continuación puede producir las luces del intento. Contradice la hipótesis.
+
+---
+
+**Por qué ninguna regla elimina soluciones válidas.** Cada regla solo devuelve
+verdadero cuando la hipótesis lleva a una contradicción, es decir, cuando
+completar la clave es imposible. En la duda devuelven falso y no se poda.
 
 
 ## 4. La tabla

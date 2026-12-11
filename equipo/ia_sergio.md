@@ -1,0 +1,3 @@
+|Que le pedi|Qué ne respondió| Cóomo comprobé que era correcto|
+|---|---|---|
+| Le pregunté a Claude (11 de diciembre de 2026) cómo funciona la función `cuentas(caso, pista, clave)` del mundo del candado. | Me explicó que recibe una clave a medias, o sea, solo con las ruedas que ya puse, y que mira cada dígito puesto contra el intento de la pista. Si el dígito está en la misma rueda que en el intento, cuenta como luz verde. Si no está en esa rueda pero sí aparece en otra parte del intento, cuenta como amarilla. Si no aparece en el intento, no suma nada. Al final devuelve las dos cuentas. | |

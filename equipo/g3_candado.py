@@ -27,41 +27,62 @@ def regla_2(mundo, caso, estado, decision):
     return decision[1] in estado["clave"]
 
 def regla_3(mundo, caso, estado, decision):
-    """Regla 3: Luces sobrantes o inalcanzables"""
+    """Regla 3: Si a un intento ya le sobran luces verdes o amarillas, entonces se descarta"""
+    nuevo = mundo.aplicar(caso, estado, decision)
+    clave = nuevo["clave"]
+
+    for pista in caso["intentos"]:
+        intento = pista[0]
+        verdes = pista[1]
+        amarillas = pista[2]
+        v_actual, a_actual = mundo.cuentas(caso, pista, clave)
+
+        # las luces ya encendidas no se apagan: si hay de más, no hay vuelta atrás
+        if v_actual > verdes:
+            return True
+        if a_actual > amarillas:
+            return True
+    return False
+
+
+def regla_4(mundo, caso, estado, decision):
+    """Regla 4: Si a un intento le faltan más luces de las que caben en las ruedas libres y los dígitos disponibles, entonces se descarta"""
     nuevo = mundo.aplicar(caso, estado, decision)
     clave = nuevo["clave"]
     faltan = caso["ruedas"] - len(clave)
 
-    tachados = set()                          
-    for intento, verdes, amarillas in caso["intentos"]:
-        if verdes == 0 and amarillas == 0:
-            tachados |= set(intento)
+    tachados = []
+    for pista in caso["intentos"]:
+        if pista[1] == 0 and pista[2] == 0:
+            for digito in pista[0]:
+                if digito not in tachados:
+                    tachados.append(digito)
 
     for pista in caso["intentos"]:
-        intento, verdes, amarillas = pista
+        intento = pista[0]
         v_actual, a_actual = mundo.cuentas(caso, pista, clave)
-    
-        #ya sobran luces
-        if v_actual > verdes or a_actual > amarillas:
-            return True
-        
-        faltan_verdes, faltan_amarillas = verdes - v_actual, amarillas - a_actual
+        faltan_verdes = pista[1] - v_actual
+        luces_que_faltan = faltan_verdes + (pista[2] - a_actual)
 
-        #No hay digitos disponibles suficientes o no hay ruedas suficientes para las luces que faltan
-        d_disponibles = set(intento) - set(clave) - tachados
-        if faltan_verdes + faltan_amarillas > len(d_disponibles) or faltan_verdes + faltan_amarillas > faltan :
+        d_disponibles = []
+        for digito in intento:
+            if digito not in clave and digito not in tachados and digito not in d_disponibles:
+                d_disponibles.append(digito)
+
+        if luces_que_faltan > faltan:
+            return True
+        if luces_que_faltan > len(d_disponibles):
             return True
 
-        #verdes: solo cuentan ruedas libres cuyo dígito del intento este disponible
         verdes_posibles = 0
         for j in range(len(clave), caso["ruedas"]):
             if intento[j] in d_disponibles:
-                verdes_posibles += 1
+                verdes_posibles = verdes_posibles + 1
         if faltan_verdes > verdes_posibles:
             return True
     return False
   
-REGLAS = [regla_1, regla_2, regla_3]          # las reglas que usa el agente; para apagar una, quitenla de esta lista
+REGLAS = [regla_1, regla_2, regla_3, regla_4]          # las reglas que usa el agente; para apagar una, quitenla de esta lista
 
 def descartada(mundo, caso, estado, decision):
     """El texto de la primera regla que descarta la decision, o "" si ninguna la descarta."""
