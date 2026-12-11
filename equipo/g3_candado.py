@@ -13,7 +13,7 @@
 
 
 def regla_1(mundo, caso, estado, decision):
-    """Regla 1: Si la decision tiene almenos un digito de el intento el cual no tiene ninguna luz, entonces se descarta"""
+    """Regla 1: Si la decision tiene al menos un digito de el intento el cual no tiene ninguna luz, entonces se descarta"""
     digito = decision[1]
     for intento in caso["intentos"]:
         if intento[1] == 0 and intento[2] == 0:
