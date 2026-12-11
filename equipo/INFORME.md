@@ -8,8 +8,10 @@ Daniel Enrique Bautista B
 ## 1. El mundo
 
 Qué es un estado, qué es una decisión y qué reglas tiene el mundo.
+
 estado: combinacion actual 
-decision: combinacion posible dentro de las opciones
+decision: una de las combinaciones posibles dentro de opciones. contiene la rueda y el digito que esta toma en esa decision
+
 ## 2. El árbol a mano
 
 ![Árbol del nivel 1](arbol_nivel1_a.jpg)
@@ -60,6 +62,8 @@ Si alguna de estas condiciones se incumple, ninguna continuación puede cumplir 
 | 4 | Generación 1 · a ciegas   | 1 | 111110 | 99999 | 0 |   0 |
 | 4 | Generación 2 · con hilo   | 1 |     67 |   603 | 0 |   0 |
 | 4 | Generación 3 · iluminado  | 1 |     21 |     0 | 0 | 189 |
+
+Los numeros nos permiten ver el desempeño de cada generación, viendo la cantidad de pasos requeridos para encontrar la solución, tropiezos, deducciones y podas en cada nivel.
 
 ## 5. Lo que salió mal
 

@@ -1,13 +1,26 @@
-nivel  generacion                   soluciones    pasos  tropiezos   deduce   poda
-1      Generación 1 · a ciegas               1      258        215        0      0
-1      Generación 2 · con hilo               1        8         40        0      0
-1      Generación 3 · iluminado              1        8          0        0     40
-2      Generación 1 · a ciegas               1     1110        999        0      0
-2      Generación 2 · con hilo               1       36        324        0      0
-2      Generación 3 · iluminado              1       11          0        0     99
-3      Generación 1 · a ciegas               1    11110       9999        0      0
-3      Generación 2 · con hilo               1       67        603        0      0
-3      Generación 3 · iluminado              1       41          0        0    369
-4      Generación 1 · a ciegas               1   111110      99999        0      0
-4      Generación 2 · con hilo               1       67        603        0      0
-4      Generación 3 · iluminado              1       21          0        0    189
+nivel  generacion                   soluciones    pasos  tropiezos   deduce   poda
+
+1      Generación 1 · a ciegas               1      258        215        0      0
+
+1      Generación 2 · con hilo               1        8         40        0      0
+
+1      Generación 3 · iluminado              1        8          0        0     40
+
+2      Generación 1 · a ciegas               1     1110        999        0      0
+
+2      Generación 2 · con hilo               1       36        324        0      0
+
+2      Generación 3 · iluminado              1       11          0        0     99
+
+3      Generación 1 · a ciegas               1    11110       9999        0      0
+
+3      Generación 2 · con hilo               1       67        603        0      0
+
+3      Generación 3 · iluminado              1       41          0        0    369
+
+4      Generación 1 · a ciegas               1   111110      99999        0      0
+
+4      Generación 2 · con hilo               1       67        603        0      0
+
+4      Generación 3 · iluminado              1       21          0        0    189
+

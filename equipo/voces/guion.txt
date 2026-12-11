@@ -1,0 +1,38 @@
+Guion del narrador. Guarden cada audio en esta carpeta con el nombre indicado (.mp3).
+
+g1_e000.mp3
+    Pixie, estás a ciegas: Pruebas todas las combinaciones posibles buscando... que la suerte te sonria
+
+g1_e003.mp3
+    Primera pila maxima!, pero por ir a ciegas, tendras que probar muchas de este tipo, suerte...
+
+g2_e000.mp3
+    Asi que ahora miramos las pistas, eh?
+
+g2_e002.mp3
+    Jeh [chuckles] , pero al parecer solo verificas tus fallos, no los previenes
+
+g2_e372.mp3
+    Primera combinación de pila maxima! Sera la clave?
+
+g2_e373.mp3
+    Lo és, lo és... pero, y si pensáras un poco mas antes de actuar?...
+
+g3_e000.mp3
+    Pixie, hmmm asi que ahora trajiste reglas contigo, veamos de que te sirven
+
+g3_e002.mp3
+    Tu primera poda, bien pensado, ese camino no lleva ningun lado, los digitos repetidos no tienen cabida en la solución
+
+g3_e003.mp3
+    Vaya, una regla interesante, asi que comparas las luces que da la pista respecto a la clave con tu combinación actual para comparar la cantidad de luces... astuto
+
+g3_e005.mp3
+    En efecto, los numeros que no producen luces, no estan en la clave final
+
+g3_e109.mp3
+    Felicidades! encontraste una solución, eso fue rapido
+
+g3_e122.mp3
+    Has terminado, y mas rapido y preciso que nunca... felicidades
+
